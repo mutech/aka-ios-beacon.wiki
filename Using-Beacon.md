@@ -1,10 +1,39 @@
 ## Getting started
 
-...
+See project README or in short add `pod AKABeacon, :head` to your Podfile to integrate Beacons and take a look at the examples or watch the introduction video.
 
 ## Binding expressions explained
 
-...
+Binding expressions consist of a *primary expression* which defines the binding source (where the data is coming from) and *attributes* which provide additional information which is either required by the binding or which customizes the behavior of the binding. Both the primary expression and attributes are optional.
+
+```
+<bindingExpression> ::= <primaryExpression>? ( '{' <attributeList> '}' )?
+```
+
+Some primary types need support from the attribute specification, see below. For these types, attribute values can be specified in addition to parameters, for example: `$CGPoint { x:0, y:0, someAttribute:"value" }`, where `x` and `y` actually define the point coordinates.
+
+### Primary expression types
+
+Beacon currently supports the following types
+
+ Beacon type  | Examples                                    | Objective-C type     
+--------------|---------------------------------------------|----------------------
+ KeyPath      | name, model.value, $data.name, $root.top    | id (any type)
+ Boolean      | $true, $false                               | NSNumber (BOOL)      
+ Integer      | 123, -4                                     | NSNumber (long long) 
+ Double       | .0, 1., .3e-5                               | NSNumber (double)    
+ String       | "a\nb\tc"                                   | NSString             
+ Class        | <NSNumberFormatter>                         | Class
+ Enum         | $enum.Value, $enum.Type.Value               | id (any type)
+ Options      | $options{Value1,V2,V3} $options.Type{Value} | NSNumber (long long)
+ Array        | [ v1{ A1:4 }, v2, $true, "Hey!" ]           | NSArray<AKABindingExpression> 
+ CGPoint      | $CGPoint { x:1, y:2 }                       | NSValue (CGPoint)
+ CGSize       | $CGSize { w:10, h:20 }, $CGSize{width:1,h2} | NSValue (CGSize)
+ CGRect       | $CGRect { x:1, y:2, w:3, h:4 }              | NSValue (CGRect)
+ CGColor      | $CGColor { r:255, g:255, b:255, a:255 }     | CGColor
+ UIColor      | $UIColor { r:255, g:255, b:255, a:255 }     | UIColor
+ UIFont       | $UIFont { name:"Courier new", size:15.0 }   | UIFont
+ 
 
 ## Supported control and view bindings
 
