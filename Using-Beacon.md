@@ -7,7 +7,11 @@ See project README or in short add `pod AKABeacon, :head` to your Podfile to int
 Binding expressions consist of a *primary expression* which defines the binding source (where the data is coming from) and *attributes* which provide additional information which is either required by the binding or which customizes the behavior of the binding. Both the primary expression and attributes are optional.
 
 ```
-<bindingExpression> ::= <primaryExpression>? ( '{' <attributeList> '}' )?
+<bindingExpression> ::= <primaryExpression>? ( '{' <attributeList>? '}' )?
+
+<attributeList> ::= <attribute> | <attributeList> ',' <attribute>
+
+<attribute> ::= <identifier> | <identifier> ':' <bindingExpression>
 ```
 
 Some primary types need support from the attribute specification, see below. For these types, attribute values can be specified in addition to parameters, for example: `$CGPoint { x:0, y:0, someAttribute:"value" }`, where `x` and `y` actually define the point coordinates.
