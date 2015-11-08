@@ -23,7 +23,7 @@ Beacon currently supports the following types
  Integer      | 123, -4                                     | NSNumber (long long) 
  Double       | .0, 1., .3e-5                               | NSNumber (double)    
  String       | "a\nb\tc"                                   | NSString             
- Class        | <NSNumberFormatter>                         | Class
+ Class        | &lt;NSNumberFormatter&gt;                   | Class
  Enum         | $enum.Value, $enum.Type.Value               | id (any type)
  Options      | $options{Value1,V2,V3} $options.Type{Value} | NSNumber (long long)
  Array        | [ v1{ A1:4 }, v2, $true, "Hey!" ]           | NSArray<AKABindingExpression> 
