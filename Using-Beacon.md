@@ -14,9 +14,17 @@ Binding expressions consist of a *primary expression* which defines the binding 
 <attribute> ::= <identifier> | <identifier> ':' <bindingExpression>
 ```
 
+As you can see, attribute values are also binding expressions, so they can have their own attributes.
+
 Some primary types need support from the attribute specification, see below. For these types, attribute values can be specified in addition to parameters, for example: `$CGPoint { x:0, y:0, someAttribute:"value" }`, where `x` and `y` actually define the point coordinates.
 
 ### Primary expression types
+
+There are two categories of primary expressions, constant expressions and key path expressions which need a context to provide their value (arrays may be one or the other, depending on their content).
+
+Key path expressions use a slightly extended syntax, you can prefix them with nothing, "$data." or "$root.". $data is the current data context, "$root" is the top-level (form-) data context. If you are using AKAFormViewController's, bindings will be set up by default to use the view controller as root context, in MVVM terms, the view controller would serve as view model.
+
+The data context is by default inherited by views and their bindings. If you use a collection binding, for example in a dynamic placeholder table view cell, the data context for bindings inside that cell will change to the collection item that is displayed.
 
 Beacon currently supports the following types
 
