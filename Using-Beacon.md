@@ -4,7 +4,7 @@ See project README or in short add `pod AKABeacon, :head` to your Podfile to int
 
 ## Binding expressions explained
 
-Binding expressions consist of a *primary expression* which defines the binding source (where the data is coming from) and *attributes* which provide additional information which is either required by the binding or which customizes the behavior of the binding. Both the primary expression and attributes are optional.
+Binding expressions consist of a *primary expression* which defines the binding source (where the data is coming from) and *attributes* which provide additional information which is either required by the binding or which customizes the behavior of the binding. Both are optional, if neither is specified (empty binding expression) no binding will be created.
 
 ```
 <bindingExpression> ::= <primaryExpression>? ( '{' <attributeList>? '}' )?
@@ -16,13 +16,13 @@ Binding expressions consist of a *primary expression* which defines the binding 
 
 As you can see, attribute values are also binding expressions, so they can have their own attributes.
 
-Some primary types need support from the attribute specification, see below. For these types, attribute values can be specified in addition to parameters, for example: `$CGPoint { x:0, y:0, someAttribute:"value" }`, where `x` and `y` actually define the point coordinates.
+For some primary types (enumerations, options and structures) the constant values are specified as parameters in the attribute part of the expression. For these types, attribute values can be specified in addition to parameters, for example: `$CGPoint { x:0, y:0, someAttribute:"value" }`, where `x` and `y` are parameters for the CGPoint and "someAttribute" is an attribute.
 
 ### Primary expression types
 
-There are two categories of primary expressions, constant expressions and key path expressions which need a context to provide their value (arrays may be one or the other, depending on their content).
+There are two categories of primary expressions, constant expressions and key path expressions. Key path expressions need a binding context to provide their value (arrays may be constant or not, depending on their content).
 
-Key path expressions use a slightly extended syntax, you can prefix them with nothing, "$data." or "$root.". $data is the current data context, "$root" is the top-level (form-) data context. See the section about "Data contexts"
+Key path expressions use a slightly extended syntax, you can prefix them with "$data." or "$root.". $data is the current data context, "$root" is the top-level (form-) data context. See the section about "Data contexts". These are called scopes. If no scope is specified, $data is assumed (unless otherwise specified). 
 
 Beacon currently supports the following types
 
@@ -43,16 +43,19 @@ Beacon currently supports the following types
  CGColor      | $CGColor { r:255, g:255, b:255, a:255 }     | CGColor
  UIColor      | $UIColor { r:255, g:255, b:255, a:255 }     | UIColor
  UIFont       | $UIFont { name:"Courier new", size:15.0 }   | UIFont
- 
 
 ## Supported control and view bindings
 
-...
+### Binding extensions for standard views
+
+View type    | Binding property  | Expression type    | Attributes
+-------------|-------------------|--------------------|---------------
+UILabel      | textBinding_aka   | Any                | textForUndefinedValue, textForYes, textForNo, numberFormatter, dateFormatter, formatter
+UITextField  | textBinding_aka   | KeyPath            | textForUndefinedValue, liveModelUpdates, autoActivate, KBActivationSequence
+UITextView   | textBinding_aka   | KeyPath            | textForUndefinedValue, liveModelUpdates, autoActivate, KBActivationSequence
+UISwitch     | stateBinding_aka  | Boolean, KeyPath   | -
+UISlider     | valueBinding_aka  | Number, KeyPath    | minimumValue, maximumValue
 
 # Binding Contexts, Data Contexts
 
-Binding contexts are used to evaluate key path expressions to their referenced values. Anything that implements the protocol AKABindingContext can be used as binding context. A binding context references a data context which is used as target for key path evaluation. A binding context references a data context, provides methods to evaluate key paths and to ascend the context hierarchy. A data context is the data (your model data or view model).
-
-If you are using AKAFormViewController's, bindings will be set up by default to use the view controller as root data context, in MVVM terms, the view controller would serve as view model.
-
-The data context is by default inherited by views and their bindings. If you use a collection binding, for example in a dynamic placeholder table view cell, the data context for bindings inside that cell will change to the collection item that is displayed.
+...
