@@ -56,6 +56,49 @@ UITextView   | textBinding_aka   | KeyPath            | textForUndefinedValue, l
 UISwitch     | stateBinding_aka  | Boolean, KeyPath   | -
 UISlider     | valueBinding_aka  | Number, KeyPath    | minimumValue, maximumValue
 
+This list is incomplete, until the documentation is done, please check the source. For standard views, you will find a quite readable specification of expression types and supported attributes in the class `AKABindingProvider_<ViewType>_<BindingProperty>.m`. For example, the specification for UILabel's textBinding is defined in `AKABindingProvider_UILabel_textBinding.m` and looks like this:
+
+```Objective-C
+        NSDictionary* spec =
+        @{ @"bindingType":          [AKABinding_UILabel_textBinding class],
+           @"bindingProviderType":  [AKABindingProvider_UILabel_textBinding class],
+           @"targetType":           [UILabel class],
+           @"expressionType":       @(AKABindingExpressionTypeAny & ~AKABindingExpressionTypeArray),
+           @"attributes":
+               @{ @"numberFormatter":
+                      @{ @"bindingProviderType": [AKABindingProvider_AKABinding_numberFormatter class],
+                         @"use":             @(AKABindingAttributeUseBindToBindingProperty),
+                         @"bindingProperty": @"numberFormatter"
+                         },
+                  @"dateFormatter":
+                      @{ @"bindingProviderType": [AKABindingProvider_AKABinding_dateFormatter class],
+                         @"use":             @(AKABindingAttributeUseBindToBindingProperty),
+                         @"bindingProperty": @"dateFormatter"
+                         },
+                  @"formatter":
+                      @{ @"bindingProviderType": [AKABindingProvider_AKABinding_formatter class],
+                         @"use":             @(AKABindingAttributeUseBindToBindingProperty),
+                         @"bindingProperty": @"formatter"
+                         },
+                  @"textForUndefinedValue":
+                      @{ @"expressionType":  @(AKABindingExpressionTypeString),
+                         @"use":             @(AKABindingAttributeUseAssignValueToBindingProperty),
+                         @"bindingProperty": @"textForUndefinedValue"
+                         },
+                  @"textForYes":
+                      @{ @"expressionType":  @(AKABindingExpressionTypeString),
+                         @"use":             @(AKABindingAttributeUseAssignValueToBindingProperty),
+                         @"bindingProperty": @"textForYes"
+                         },
+                  @"textForNo":
+                      @{ @"expressionType":  @(AKABindingExpressionTypeString),
+                         @"use":             @(AKABindingAttributeUseAssignValueToBindingProperty),
+                         @"bindingProperty": @"textForNo"
+                         },
+                  },
+           };
+```
+
 # Binding Contexts, Data Contexts
 
 ...
