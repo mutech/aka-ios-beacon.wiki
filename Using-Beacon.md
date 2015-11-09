@@ -99,6 +99,77 @@ NSDictionary* spec =
    };
 ```
 
+## Custom views supporting bindings
+
+Beacon provides a couple of custom views which also support bindings.
+
+### Custom keyboards
+
+#### AKAPickerKeyboardTriggerView
+
+This is a view which has no content of its own. You typically add a label (or whatever is suitable to display you data item) and bind it to some value.
+
+The picker keyboard trigger view will react to taps and open a keyboard displaying a UIPickerView.
+
+Typically you would bind the label (let's call it content view) to the same keyPath as the picker keyboard trigger and then the picker will update the label as expected.
+
+A typical picker binding for an array of choices like this:
+```
+dataContext.choices = @[ @{ @"text": @"one", @"value", @1 }, @{ @"text": @"two", @2 }, ... ];
+dataContext.selectedChoice = choices[3];
+```
+would be:
+```
+label.textBinding_aka = @"selectedChoice.text";
+pickerTrigger.pickerBinding_aka = @"selectedChoice { choices: choices, title: text }";
+```
+Here is the specification for the pickerBinding:
+```
+        NSDictionary* spec =
+        @{ @"bindingType":              [AKABinding_AKAPickerKeyboardTriggerView_pickerBinding class],
+           @"bindingProviderType":      [AKABindingProvider_AKAPickerKeyboardTriggerView_pickerBinding class],
+           @"targetType":               [AKAPickerKeyboardTriggerView class],
+           @"expressionType":           @(AKABindingExpressionTypeAny & ~AKABindingExpressionTypeArray),
+           @"attributes":
+               @{ @"choices":
+                      @{ @"required":        @YES,
+                         @"expressionType":  @(labelTextBindingProvider.specification.bindingSourceSpecification.expressionType),
+                         @"attributes":      labelTextBindingProvider.specification.bindingSourceSpecification.attributes ? labelTextBindingProvider.specification.bindingSourceSpecification.attributes : @{},
+                         @"use":             @(AKABindingAttributeUseAssignExpressionToBindingProperty),
+                         @"bindingProperty": @"choicesBindingExpression"
+                         },
+                  @"title":
+                      @{ @"expressionType":  @(AKABindingExpressionTypeUnqualifiedKeyPath),
+                         @"use":             @(AKABindingAttributeUseAssignExpressionToBindingProperty),
+                         @"bindingProperty": @"titleBindingExpression",
+                         },
+                  @"titleForUndefinedValue":
+                      @{ @"expressionType":  @(AKABindingExpressionTypeString),
+                         @"use":             @(AKABindingAttributeUseAssignValueToBindingProperty),
+                         },
+                  @"titleForOtherValue":
+                      @{ @"expressionType":  @(AKABindingExpressionTypeString),
+                         @"use":             @(AKABindingAttributeUseAssignValueToBindingProperty),
+                         },
+
+                  @"liveModelUpdates":
+                      @{ @"expressionType":  @(AKABindingExpressionTypeBoolean),
+                         @"use":             @(AKABindingAttributeUseAssignValueToBindingProperty),
+                         },
+                  @"autoActivate":
+                      @{ @"expressionType":  @(AKABindingExpressionTypeBoolean),
+                         @"use":             @(AKABindingAttributeUseAssignValueToBindingProperty),
+                         },
+                  @"KBActivationSequence":
+                      @{ @"expressionType":  @(AKABindingExpressionTypeBoolean),
+                         @"use":             @(AKABindingAttributeUseAssignValueToBindingProperty),
+                         @"bindingProperty": @"shouldParticipateInKeyboardActivationSequence"
+                         }
+                  }
+           };
+```
+
+
 # Binding Contexts, Data Contexts
 
 ...
