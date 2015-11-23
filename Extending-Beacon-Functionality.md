@@ -4,7 +4,7 @@ The most common way to extend beacon is to create a new binding for a view or co
 
 ## UISlider value binding walk-through
 
-> **Note: Defining new binding types has been simplified, we're updating the Wiki when the first release is out**
+> **Note: Defining new binding types has been simplified, we're updating the Wiki when the first release is out; check the sources if you are in a hurry.**
 
 The easiest way to get started is by looking at existing code, so let's start with an easy example, UISlider support:
 
