@@ -1,5 +1,7 @@
 # Font Bindings
 
+_This feature is still experimental (as is this documentation ;-). Please note that automatic dynamic type does not work in the simulator, apparently due to a bug there)._
+
 Font bindings are exposed for UILabel, UITextField and UITextView. Other views may be supported in future versions. The binding itself works with any view that has a "font" property of type UIFont.
 
 ## Use Cases
