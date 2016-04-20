@@ -29,5 +29,5 @@ To change the appearance of a **Body**, for example making it bold and italic, d
 You can also specify the text style (overriding whatever font is defined in the font property):
 
 ```
-{ textStyle: $enum.Title3, traits: { $options{TraitBold, TraitItalic} } }
+{ textStyle: $enum.Title3, traits: $options{TraitBold, TraitItalic} }
 ```
