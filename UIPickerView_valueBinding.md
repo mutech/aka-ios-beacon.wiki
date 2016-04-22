@@ -1,8 +1,14 @@
 Two-way binding connecting the selected item of the picker view with the data source.
 
+The binding currently only supports single component picker configurations.
+
 ## Binding Source
 
+Any object. If the source value is not contained in the choices collection (see attributes), it is interpreted as "other value".
+
 ## Binding Target
+
+A picker view configured with the choices specified in the corresponding binding attributed. The source value is connected to the selected choice.
 
 ## Binding Attributes
 
