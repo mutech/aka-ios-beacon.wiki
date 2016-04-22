@@ -2,28 +2,31 @@
 
 ### View Bindings
 
-* UIView
-  * UILabel
+* **UIView**
+  * **UILabel**
     * [[textBinding|UILabel_textBinding]]
     * [[fontBinding|ObjectWithFontProperty_fontBinding]]
-  * UIImageView
+  * **UIImageView**
     * [[imageBinding|UIImageView_imageBinding]]
-  * UITableView
-  * UIControl
+  * **UITableView**
+  * **UIControl**
     * [[enabledBinding|UIControl_enabledBinding]]
-    * UITextField
+    * **UITextField**
       * [[textBinding|UITextField_textBinding]]
       * [[fontBinding|ObjectWithFontProperty_fontBinding]]
-    * UITextView
+    * **UITextView**
       * [[textBinding|UITextView_textBinding]]
       * [[fontBinding|ObjectWithFontProperty_fontBinding]]
-    * UIPickerView
+    * **UIPickerView**
       * [[valueBinding|UIPickerView_valueBinding]]
-    * UISwitch
-    * UISlider
-    * UIStepper
-    * UISegmentedControl
-      * [[valueBinding| UISegmentedControl_valueBinding]]
+    * **UISwitch**
+      * [[valueBinding|UISwitch_valueBinding]]
+    * **UISlider**
+      * [[valueBinding|UISlider_valueBinding]]
+    * **UIStepper**
+      * [[valueBinding|UIStepper_valueBinding]]
+    * **UISegmentedControl**
+      * [[valueBinding|UISegmentedControl_valueBinding]]
 
 ### Property Bindings
 
