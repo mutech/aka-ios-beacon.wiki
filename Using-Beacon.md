@@ -22,7 +22,7 @@
     * **UIPickerView**
       * [[valueBinding|UIPickerView_valueBinding]]
     * **UISwitch**
-      * [[valueBinding|UISwitch_valueBinding]]
+      * [[stateBinding|UISwitch_stateBinding]]
     * **UISlider**
       * [[valueBinding|UISlider_valueBinding]]
     * **UIStepper**
