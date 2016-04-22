@@ -7,7 +7,7 @@
     * [[textBinding|UILabel_textBinding]]
     * [[fontBinding|ObjectWithFontProperty_fontBinding]]
   * UITextField
-    * [textBinding](UITextField_textBinding)
+    * [[textBinding|UITextField_textBinding]]
 
 ### Property Bindings
 
