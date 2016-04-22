@@ -9,6 +9,9 @@
 
 ### Property Bindings
 
+* [[FormatterBinding]]
+  * [[NumberFormatterBinding]]
+  * [[DateFormatterBinding]]
 
 ## Binding expressions explained
 
