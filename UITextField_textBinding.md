@@ -4,6 +4,10 @@ Two-way binding that connects a source object with the text property of a text f
 
 You can specify binding constants or key paths to reference source values. Source values which are not strings will, in the absence of declared formatters, use the description of the source value object.
 
+## Binding Target
+
+The binding targets the `text` property of the bound UITextField and also acts as `delegate` for the text field. You can still attach a UITextFieldDelegate to the text field. The binding will act as delegate proxy and forward delegate method calls to your delegate.
+
 ## Binding Attributes
 
 ### Inherited Attributes
