@@ -4,6 +4,10 @@ Read-only binding that connects a source object with the text property of a labe
 
 You can specify binding constants or key paths to reference source values. Source values which are not strings will, in the absence of declared formatters, use the description of the source value object.
 
+## Binding Target
+
+The `text` or `attributedText` property of the bound label.
+
 ## Binding Attributes
 
 ### Formatters
