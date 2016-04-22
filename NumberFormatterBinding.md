@@ -23,5 +23,5 @@ If you specify the formatter using a key path and also define attributes, the bi
 
 See [[FormatterBinding]]
 
-### Related Bindings
+## Related Bindings
 [[FormatterBinding]], [[DateFormatterBinding]], [[UILabel_textBinding]]
