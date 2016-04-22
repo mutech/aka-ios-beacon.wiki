@@ -1,4 +1,4 @@
-Read-only binding the specifies and optionally customizes a copy of an instance of NSNumberFormatter.
+Write-only binding the specifies and optionally customizes a copy of an instance of NSNumberFormatter.
 
 The number formatter binding is based on and inherits all features from [[FormatterBinding]].
 
