@@ -1,0 +1,14 @@
+Two-way binding connecting the selected item of the picker view with the data source.
+
+## Binding Source
+
+## Binding Target
+
+## Binding Attributes
+
+| Attribute             | Description
+|-----------------------|-------------------------------------------
+| choices (required)    | (KeyPath) A key path expected to evaluate to an array or set of objects
+| title                 | (KeyPath) that references, relative to the current choice, the source value to be used as choice title. You can define the attributes documented for [[UILabel_textBinding]] to define formatters or other customizations.
+| titleForUndefinedValue | (KeyPath or String) the text to use for choices with an undefined (NSNull) choice value
+| titleForOtherValue    | (KeyPath or String) the text to use for other values (a value that is not contained in the choices set).
