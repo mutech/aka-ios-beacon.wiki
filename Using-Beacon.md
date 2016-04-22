@@ -3,11 +3,11 @@
 ### View Bindings
 
 * **UIView**
-  * [[styleBinding|UIView_textBinding]]
-  * [[gesturesBinding|UIView_gesturesBinding]]
+  * [[styleBinding|UIView_textBinding]] - customize background color (later other properties)
+  * [[gesturesBinding|UIView_gesturesBinding]] - create tap gesture recognizer
   * **UILabel**
-    * [[textBinding|UILabel_textBinding]]
-    * [[fontBinding|ObjectWithFontProperty_fontBinding]]
+    * [[textBinding|UILabel_textBinding]] - bind a source value to a label's text, configure formatters, etc.
+    * [[fontBinding|ObjectWithFontProperty_fontBinding]] - dynamic type the easy way
   * **UIImageView**
     * [[imageBinding|UIImageView_imageBinding]]
   * **UITableView**
