@@ -1,4 +1,4 @@
-Read-only binding that connects a source object with the text property of a label.
+Read-only binding the specifies and optionally customizes a copy of an instance of NSFormatter.
 
 ## Binding Source
 
