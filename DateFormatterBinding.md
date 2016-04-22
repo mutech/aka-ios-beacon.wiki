@@ -1,4 +1,4 @@
-Read-only binding the specifies and optionally customizes a copy of an instance of NSNumberFormatter.
+Property binding that specifies and optionally customizes a copy of an instance of NSNumberFormatter.
 
 The number formatter binding is based on and inherits all features from [[FormatterBinding]].
 
@@ -7,6 +7,10 @@ The number formatter binding is based on and inherits all features from [[Format
 You can specify a key path referencing an NSNumberFormatter instance like `$root.myNumberFormatterInstance` or leave the primary expression empty (in which case the binding will create a new NSNumberFormatter instance).
 
 If you specify the formatter using a key path and also define attributes, the binding will create a copy of the formatter (to ensure that the original formatter is not modified by the binding).
+
+## Binding Target
+
+A property of type NSDateFormatterBinding
 
 ## Binding Attributes
 
