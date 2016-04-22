@@ -8,8 +8,10 @@
     * [[fontBinding|ObjectWithFontProperty_fontBinding]]
   * UITextField
     * [[textBinding|UITextField_textBinding]]
+    * [[fontBinding|ObjectWithFontProperty_fontBinding]]
   * UITextView
     * [[textBinding|UITextView_textBinding]]
+    * [[fontBinding|ObjectWithFontProperty_fontBinding]]
 
 ### Property Bindings
 
