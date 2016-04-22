@@ -1,5 +1,9 @@
 Customization binding that customizes the UIFont of the target object's font property.
 
+The main feature for font bindings is that they support automatic resizing of dynamic type fonts. If a font binding uses a text style, the binding will be notified (by the view controllers binding behavior) when the user changes the content size category and in response will update the target font property.
+
+Font bindings can also, to some extend, be used to customize dynamic type fonts. You can for example use the italic version of a text style using a binding expression `{ textStyle: Body, traits: $options{TraitItalic}}`.
+
 ## Binding Source
 
 You can specify a key path referencing an NSDictionary, UIFont or UIFontDescriptor object or leave the primary binding expression empty.
