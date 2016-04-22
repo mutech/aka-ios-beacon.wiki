@@ -3,6 +3,8 @@
 ### View Bindings
 
 * **UIView**
+  * [[styleBinding|UIView_textBinding]]
+  * [[gesturesBinding|UIView_gesturesBinding]]
   * **UILabel**
     * [[textBinding|UILabel_textBinding]]
     * [[fontBinding|ObjectWithFontProperty_fontBinding]]
