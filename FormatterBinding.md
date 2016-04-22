@@ -1,4 +1,4 @@
-Read-only binding the specifies and optionally customizes a copy of an instance of NSFormatter.
+Property binding that specifies and optionally customizes a copy of an instance of NSFormatter.
 
 ## Binding Source
 
@@ -7,6 +7,10 @@ You can specify a class like `<MyCustomFormatter>` or a key path referencing an 
 If you specify the formatter using its class name, the corresponding formatter class has to be instantiatable using the `new` class method.
 
 If you specify the formatter using a key path and also define attributes, the binding will create a copy of the formatter (to ensure that the original formatter is not modified by the binding).
+
+## Binding Target
+
+A property of type NSFormtter
 
 ## Binding Attributes
 
@@ -30,6 +34,6 @@ If you need your own enumeration or option types to use dynamic attributes, you 
     });
 ```
 
-## Derived Bindings
+## Related Bindings
 
-[[NumberFormatterBinding]], [[DateFormatterBinding]]
+[[NumberFormatterBinding]], [[DateFormatterBinding]], [[UILabel_textBinding]]
