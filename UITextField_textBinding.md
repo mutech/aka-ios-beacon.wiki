@@ -22,7 +22,7 @@ The binding targets the `text` property of the bound UITextField and also acts a
 
 Formatter binding attributes are used to convert between the source value and the text field's text. The "editing" versions of formatters are used to render the text while the field is in editing mode. If only a non-editing formatter is defined, it is used to render the text both for display and editing. 
 
-Please note that if the binding source does not accept string values, you have to configure an appropriate formatter to converted the input text into the required type.
+Please note that if the binding source does not accept string values, you have to configure an appropriate formatter to convert the input text into the required type.
 
 | Attribute                               | Description
 |-----------------------------------------|-------------------------------------------
