@@ -17,7 +17,7 @@ If you specify the formatter using a key path and also define attributes, the bi
 | numberStyle           | $enum.Currency, DecimalStyle, PercentStyle or SpellOutStyle
 | roundingMode          | $enum.RoundCeiling, RoundFloor, RoundDown, RoundUp, RoundHalfEven, RoundHalfDown, RoundHalfUp
 | paddingPosition       | $enum.PadBeforePrefix, PadAfterPrefix, PadBeforeSuffix, PadAfterSuffix
-| locale                | referenced by its name, f.e. "de_DE"
+| locale                | referenced by its identifier, f.e. "de_DE" or key path to NSLocale instance
 
 ### Dynamic Attributes
 
