@@ -14,10 +14,10 @@ A UIStepper.
 
 | Attribute             | Description
 |-----------------------|-------------------------------------------
-| minimumValue          | (Number or KeyPath) connected to the steppers minimumValue property
-| maximumValue          | (Number or KeyPath) connected to the steppers maximumValue property
-| stepValue             | (Number or KeyPath) connected to the steppers stepValue property
-| autorepeat            | (Boolean or KeyPath) connected to the steppers autorepeat property
-| continuous            | (Boolean or KeyPath) connected to the steppers continuous property
-| wraps                 | (Boolean or KeyPath) connected to the steppers wraps property
+| minimumValue          | (Number or KeyPath) connected to the stepper's minimumValue property
+| maximumValue          | (Number or KeyPath) connected to the stepper's maximumValue property
+| stepValue             | (Number or KeyPath) connected to the stepper's stepValue property
+| autorepeat            | (Boolean or KeyPath) connected to the stepper's autorepeat property
+| continuous            | (Boolean or KeyPath) connected to the stepper's continuous property
+| wraps                 | (Boolean or KeyPath) connected to the stepper's wraps property
 
