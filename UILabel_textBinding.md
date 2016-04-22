@@ -12,9 +12,9 @@ Formatter binding attributes are used to convert the source value into a text. P
 
 | Attribute             | Description
 |-----------------------|-------------------------------------------
-| formatter             | [[FormatterBinding|Formatter binding]]
-| numberFormatter       | [[NumberFormatterBinding|Number formatter binding]]
-| dateFormatter         | [[DateFormatterBinding|Date formatter binding]]
+| formatter             | [[Formatter binding|FormatterBinding]]
+| numberFormatter       | [[Number formatter binding| NumberFormatterBinding]]
+| dateFormatter         | [[Date formatter binding| DateFormatterBinding]]
 
 ### Replacements
 
