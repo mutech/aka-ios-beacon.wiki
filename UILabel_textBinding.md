@@ -8,7 +8,7 @@ You can specify binding constants or key paths to reference source values. Sourc
 
 ### Formatters
 
-Formatter binding attributes are used to convert the source value into a text. Please not that you can only define on of the formatter attributes **formatter**, **numberFormatter** or **dateFormatter**. Please check the documentation of the corresponding formatter bindings.
+Formatter binding attributes are used to convert the source value into a text. Please not that you can only define one of the formatter attributes **formatter**, **numberFormatter** or **dateFormatter**. Please check the documentation of the corresponding formatter bindings.
 
 | Attribute             | Description
 |-----------------------|-------------------------------------------
