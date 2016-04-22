@@ -21,4 +21,7 @@ If you specify the formatter using a key path and also define attributes, the bi
 
 ### Dynamic Attributes
 
-See [[FormatterBinding]], [[DateFormatterBinding]]
+See [[FormatterBinding]]
+
+### Related Bindings
+[[FormatterBinding]], [[DateFormatterBinding]], [[UILabel_textBinding]]
