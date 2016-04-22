@@ -1,6 +1,14 @@
-## Getting started
+## Bindings Catalog
 
-See project README or in short add `pod AKABeacon, :head` to your Podfile to integrate Beacons and take a look at the examples or watch the introduction video.
+### View Bindings
+
+* UIView
+  * UILabel
+    * [[textBinding|UILabel_textBinding]]
+    * [[fontBinding|ObjectWithFontProperty_fontBinding]]
+
+### Property Bindings
+
 
 ## Binding expressions explained
 
