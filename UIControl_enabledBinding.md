@@ -1,6 +1,4 @@
-Write-only binding that customizes supported properties of the target view.
-
-Currently, the style binding only supports setting the background color of a view. Future implementations will support most properties of views and layers.
+Write-only binding connecting the targets `enabled` property with the bindings source value.
 
 ## Binding Source
 
