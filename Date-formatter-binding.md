@@ -16,9 +16,9 @@ If you specify the formatter using a key path and also define attributes, the bi
 |-----------------------|-------------------------------------------
 | dateStyle             | $enum.NoStyle, ShortStyle, MediumStyle, LongStyle, FullStyle
 | timeStyle             | $enum.NoStyle, ShortStyle, MediumStyle, LongStyle, FullStyle
-| calendar              | [[CalendarBinding]]
-| timeZone              | [[TimeZoneBinding]]
-| locale                | referenced by its name, f.e. "de_DE"
+| calendar              | Calendar identifier or key path to NSCalendar instance
+| timeZone              | Time zone name or abbreviation or key path to NSTimeZone instance
+| locale                | referenced by its identifier, f.e. "de_DE" or key path to NSLocale instance
 
 ### Dynamic Attributes
 
