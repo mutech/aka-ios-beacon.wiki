@@ -13,8 +13,8 @@ The `text` or `attributedText` property of the bound label.
 
 | Attribute             | Description
 |-----------------------|-------------------------------------------
-| target                | Key path (optional). If not defined, the binding's data context is used as action target. 
-| action                | Selector name referring to the method handling tap actions.
+| target                | Key path (optional). If not defined, the binding's **root** data context is used as action target. 
+| action (required)     | Selector name referring to the method handling tap actions.
 | enabled               | (Boolean) connected to the tap gesture recognizers enabled property
 | cancelsTouchesInView  | (Boolean) connected to the tap gesture recognizers cancelsTouchesInView property
 | delaysTouchesBegan    | (Boolean) connected to the tap gesture recognizers delaysTouchesBegan property
