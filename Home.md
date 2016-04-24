@@ -43,7 +43,7 @@ Beacon also provides some binding types which are specific to the bound value, s
 
 ## Binding expressions explained
 
-Binding expressions consist of a *primary expression* which defines the binding source (where the data is coming from) and *attributes* which provide additional information which is either required by the binding or which customizes the behavior of the binding. Both are optional, if neither is specified (empty binding expression) no binding will be created.
+Binding expressions consist of a **primary expression** which defines the binding source (where the data is coming from) and **attributes** which provide additional information which is either required by the binding or which customizes the behavior of the binding. Both are optional, if neither is specified (empty binding expression) no binding will be created.
 
 ```
 <bindingExpression> ::= <primaryExpression>? ( '{' <attributeList>? '}' )?
@@ -85,4 +85,26 @@ Beacon currently supports the following types
 
 # Binding Contexts, Data Contexts
 
-...
+Binding contexts are used to evaluate a key path to a concrete binding source value. The Beacon binding behavior determines the root binding context used for top level view bindings. If you add the binding behavior like this:
+
+```
+- (void)viewDidLoad {
+  [super viewDidLoad];
+  [AKABindingBehavior addToViewController:self];
+}
+```
+
+then the view controller serves as root data context (or in MVVM terms as view model) and if it implements the protocol AKABindingBehaviorDelegate also as binding delegate.
+
+You can also specify a separate view model like this:
+
+```
+- (void)viewDidLoad {
+  [super viewDidLoad];
+  [AKABindingBehavior addToViewController:self
+                          withDataContext:self.viewModel
+                                 delegate:self.bindingDelegate];
+}
+```
+
+The binding delegate allows you to monitor control many aspect of the binding process and AKAControl instances involved in bindings. Please take a look at the corresponding delegate methods to learn about the details.
