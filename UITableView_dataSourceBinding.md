@@ -116,11 +116,15 @@ Both sections use the same cell mapping, which is now specified as `defaultCellM
 [ items ]
 ```
 
-If you need to bypass the binding's data source implementation of `tableView:cellForRowAtIndexPath`, you can safely do so.
+If you need to bypass the binding's data source implementation of `tableView:cellForRowAtIndexPath`, you can safely do so. 
 
 The binding saves a reference to configured UITableViewDataSource and UITableViewDelegate settings and proxies calls. That also works if you specify a partial cell mapping, such that your data source method would be called for source rows which cannot be mapped to a cell. The demo application contains an example for this case.
 
-Similarly, you can override delegate methods like `tableView:viewForHeaderInSection` to provide your own header or footer views and these views can also use bindings.
+If you need to setup your cells (for example if they do not use bindings), you can do that in the delegate method `tableView:willDisplayCell:forRowAtIndexPath`.
+
+Similarly, you can override delegate methods like `tableView:viewForHeaderInSection` to provide your own header or footer views and these views can also use bindings (bindings are automatically detected and activated as needed).
+
+To do that, just connect your data source and/or delegate to the table view in interface builder or code. If you do it in code, just make sure that you do it before bindings are activated (start observing changes), for example in your controllers `viewDidLoad` method.
 
 ## Binding Target
 
