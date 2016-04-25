@@ -15,6 +15,7 @@ Beacon also provides some binding types which are specific to the bound value, s
   * **UIImageView**
     * [[imageBinding|UIImageView_imageBinding]]
   * **UITableView**
+    * [[dataSourceBinding|UITableView_dataSourceBinding]]
   * **UIControl**
     * [[enabledBinding|UIControl_enabledBinding]]
     * **UITextField**
