@@ -13,7 +13,7 @@ The default mechanism is to add the Beacon binding behavior to your view control
 }
 ```
 
-if your view controller also severs as view model (and maybe delegate) or
+if your view controller also seves as view model (and maybe delegate) or
 
 ```
 - (void)viewDidLoad {
