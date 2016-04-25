@@ -1,4 +1,40 @@
-## Supported Bindings
+## View Controllers and Binding Behaviors
+
+### Using Binding Behaviors
+
+Beacon offers two entry points to activate binding support.
+
+The default mechanism is to add the Beacon binding behavior to your view controller. You do that in `viewDidLoad`
+
+```
+- (void)viewDidLoad {
+  [super viewDidLoad];
+  [AKABindingBehavior addToViewController:self];
+}
+```
+
+if your view controller also severs as view model (and maybe delegate) or
+
+```
+- (void)viewDidLoad {
+  [super viewDidLoad];
+  [AKABindingBehavior addToViewController:self
+                          withDataContext:self.myViewModel
+                                 delegate:myBindingBehaviorDelegate];
+}
+```
+
+to explicitly specify the view model and binding delegate.
+
+This is all you have to do to enable binding support for your view controller and from then on, you can just assign binding expressions to views from the properties inspector of Xcode's interface builder.
+
+### Using Static Table Views as Layout Device
+
+It's very convenient to use sub classes of UITableViewController in conjunction with forms. Beacon provides an implementation of table view controllers that provides binding support and also adds some really convenient features such as dynamic cell place holders.
+
+To use this, just inherit from `AKAFormTableViewController` instead of `UITableViewController`. Documentation for this class is pending ;-)
+
+## Supported Bindings and Binding Types
 
 Beacon provides bindings specific for the binding target, for example for the text of a label or text field. The most important categories of such specialized bindings are view bindings. Binding extensions for existing views are integrated as text properties defined in categories (named AKAIBBindingProperties). You use them typically by setting these properties in the properties inspector of Xcode's interface builder.
 
