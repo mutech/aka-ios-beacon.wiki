@@ -80,7 +80,38 @@ Beacon also provides some binding types which are specific to the bound value, s
 
 ## Binding expressions explained
 
+All bindings use a DSL (domain specific language). This is the most ambivalent feature of Beacon, because it's a rather powerful mechanism but also rather difficult to use, because there is no auto completion in Xcode and binding expressions can become somewhat complex (f.e. the data source binding for table views).
+
+Don't be scared however, for most use cases, binding expressions are not too bad. Here three example upfront:
+
+### Example: Key Path Binding Expression
+
+```
+person.name
+```
+This just references the value at the key path. You could have specified `$data.person.name` too, which is the same thing if the current data context is the top level context or `$root.person.name` to get a key path relative to the top level view model.
+
+### Example: Formatted Text
+
+In addition to the source data, binding expressions can specify binding attributes to provide additional information or to customize the behavior of a binding. Attributes are nested binding expressions
+
+Labels support formatters, here an example where a label uses a shared formatter that is provided by the view model:
+
+```
+account.balance { numberFormatter: $root.pathToSharedFormatters.currencyFormatter }
+```
+
+You can also create a custom formatter on the fly by just providing its configuration:
+
+```
+account.balance { numberFormatter: { numberStyle: $enum.CurrencyStyle } }
+```
+
+### Formal Documentation
+
 Binding expressions consist of a **primary expression** which defines the binding source (where the data is coming from) and **attributes** which provide additional information which is either required by the binding or which customizes the behavior of the binding. Both are optional, if neither is specified (empty binding expression) no binding will be created.
+
+Here is a grammar fragment:
 
 ```
 <bindingExpression> ::= <primaryExpression>? ( '{' <attributeList>? '}' )?
