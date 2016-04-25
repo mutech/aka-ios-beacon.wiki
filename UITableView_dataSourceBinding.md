@@ -122,7 +122,7 @@ The binding saves a reference to configured UITableViewDataSource and UITableVie
 
 If you need to setup your cells (for example if they do not use bindings), you can do that in the delegate method `tableView:willDisplayCell:forRowAtIndexPath`.
 
-Similarly, you can override delegate methods like `tableView:viewForHeaderInSection` to provide your own header or footer views and these views can also use bindings (bindings are automatically detected and activated as needed).
+Similarly, you can override delegate methods like `tableView:viewForHeaderInSection` to provide your own header or footer views and these views can also use bindings (bindings are automatically detected and activated as needed). However, if you do that, the `headerTitle` and `footerTitle` settings of the binding specification would be ineffective and you would need to provide header and footer views instead. 
 
 To do that, just connect your data source and/or delegate to the table view in interface builder or code. If you do it in code, just make sure that you do it before bindings are activated (start observing changes), for example in your controllers `viewDidLoad` method.
 
