@@ -110,6 +110,18 @@ This table view will have two sections. The first section uses `items` as row so
 
 Both sections use the same cell mapping, which is now specified as `defaultCellMapping` in the top level binding expression's attributes. However, the cell mapping of the first section overrides the default specification for `<ModelDatatypeOne>`: If both a section specific and a default mapping are specified, both are tried in this order and the first match wins.
 
+### Example: Use your own cell factory
+
+```
+[ items ]
+```
+
+If you need to bypass the binding's data source implementation of `tableView:cellForRowAtIndexPath`, you can safely do so.
+
+The binding saves a reference to configured UITableViewDataSource and UITableViewDelegate settings and proxies calls. That also works if you specify a partial cell mapping, such that your data source method would be called for source rows which cannot be mapped to a cell. The demo application contains an example for this case.
+
+Similarly, you can override delegate methods like `tableView:viewForHeaderInSection` to provide your own header or footer views and these views can also use bindings.
+
 ## Binding Target
 
 A table view configured for dynamic prototypes.
