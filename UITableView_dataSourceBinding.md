@@ -2,7 +2,9 @@ Read-only binding that configures a data source for a table view.
 
 ## Binding Source
 
-This is probably the most complex binding type, so we use an iterative approach to explain it.
+The primary expression for a data source binding is an array of section specifications and attributes optionally providing a default cell mapping and animation settings.
+
+This is probably the most complex binding type, so we explain it by examples for typical use cases:
 
 ### Example: One Section, One Prototype Cell
 
