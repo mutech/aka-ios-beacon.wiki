@@ -37,7 +37,7 @@ Instead of using prototype cells with an identifier, you can also reference your
 [
   items { 
     cellMapping: [
-      { cellType: <MyTableViewCell>, cellStyle: $enum.Default, cellIdentifier: "ReuseIdentifier" }
+      { cellType: <MyTableViewCell>, cellStyle: $enum.Default }
     ]
   }
 ] 
@@ -51,7 +51,7 @@ Cells specified by cell type will be created like this:
 
 If you do not specify a cell style, `UITableViewCellStyleDefault` will be used.
 
-If you, in addition to a cellType, also specify a cellIdentifier, the data source binding will first attempt to dequeue cells with this identifier and if none are found create a new cell explicitly.
+If you, in addition to a cellType, also specify a cellIdentifier, the data source binding will first attempt to dequeue cells with this identifier and if none are found create a new cell explicitly. If in this case the storyboard has a cell with a matching identifier it will use this in favor to the configured cellType, so you can use the cellType as a fallback mechanism. If you don't want that, just make sure that the cell identifiers do not match exiting prototype cells in your table view. 
 
 ### Example: One Section, Multiple Prototype Cells
 
