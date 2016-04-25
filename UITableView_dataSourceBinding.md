@@ -30,6 +30,29 @@ The primary expression of the section specification determines the row source, i
 
 The section also specifies a cell mapping, which has only one entry specifying that all rows use a prototype cell with the identifier "DemoCell".
 
+### Example: One Section, One Custom Cell
+
+Instead of using prototype cells with an identifier, you can also reference your custom table view cells by specifying a class name (and optionally style) like so:
+```
+[
+  items { 
+    cellMapping: [
+      { cellType: <MyTableViewCell>, cellStyle: $enum.Default, cellIdentifier: "ReuseIdentifier" }
+    ]
+  }
+] 
+```
+
+Cells specified by cell type will be created like this:
+
+```
+[[MyTableViewCell alloc] initWithStyle:cellStyle]
+```
+
+If you do not specify a cell style, `UITableViewCellStyleDefault` will be used.
+
+If you, in addition to a cellType, also specify a cellIdentifier, the data source binding will first attempt to dequeue cells with this identifier and if none are found create a new cell explicitly.
+
 ### Example: One Section, Multiple Prototype Cells
 
 To extend the previous example, if you want to use different prototype cells depending on the type of row source data, let's say you have three model types, you can specify the data source like this:
