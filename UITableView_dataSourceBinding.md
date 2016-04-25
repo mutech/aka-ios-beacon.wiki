@@ -2,7 +2,7 @@ Read-only binding that configures a data source for a table view.
 
 ## Binding Source
 
-This is probably the most complex binding type, so we use an iterative approach.
+This is probably the most complex binding type, so we use an iterative approach to explain it.
 
 ### Example: One Section, One Prototype Cell
 
@@ -48,26 +48,44 @@ The cell mapping now contains multiple entries. The binding will iterate over al
 
 Please note that the order of cell mappings is relevant. If for example ModelDataTypeTwo is a sub class of ModelDataTypeOne, then instances of ModelDataTypeTwo will be using "OneCell", because they are also instances of ModelDataTypeOne.
 
+The *predicate* attributes of cell mappings also support NSPredicate features. You can specify a key path to an instance of an NSPredicate (`cellMapping: [ { predicate: myPredicateInstance, ...`) or use predicate formats like:
+
+```
+predicate: "SELF isKindOfClass:$someType AND SELF.someThing = $someValue" { someType: <MyClass>, someValue: 1.23 }
+```
+
+Note that you can reference the attributes in the predicate binding expression from inside of the predicate expression. Please see the documentation of NSPredicate for more details.
+
+Please also note that while this is a very powerful feature, it's generally better not to use too much logic inside binding expressions. It's probably going to save you from some serious headaches to stick to simple mappings using types only.
+
+### Example: Multiple Sections, Shared Cell Mapping
+
+In this example, we are going to use multiple sections which use a common cell mapping.
+
+```
+[
+  items { 
+    headerTitle: "First Section",
+    cellMapping: [ { predicate: <ModelDataTypeOne>, cellIdentifier: "AlternativeOneCell" } ]
+  },
+  moreItems {
+    headerTitle: "Second Section",
+    footerTitle": "End of second Section"
+  }
+] {
+    defaultCellMapping: [
+      { predicate: <ModelDataTypeOne>, cellIdentifier: "OneCell" },
+      { predicate: <ModelDataTypeTwo>, cellIdentifier: "AnotherCell" },
+      {                                cellIdentifier: "DefaultCell" },
+    ]
+}
+```
+
+This table view will have two sections. The first section uses `items` as row source and has a header with the specified title. The second section uses `moreItems` as data source and has both a header and footer with the respective titles.
+
+Both sections use the same cell mapping, which is now specified as `defaultCellMapping` in the top level binding expression's attributes. However, the cell mapping of the first section overrides the default specification for `<ModelDatatypeOne>`: If both a section specific and a default mapping are specified, both are tried in this order and the first match wins.
+
 ## Binding Target
 
-The `text` or `attributedText` property of the bound label.
+A table view configured for dynamic prototypes.
 
-## Binding Attributes
-
-### Formatters
-
-Formatter binding attributes are used to convert the source value into a text. Please not that you can only define one of the formatter attributes **formatter**, **numberFormatter** or **dateFormatter**. Please check the documentation of the corresponding formatter bindings.
-
-| Attribute             | Description
-|-----------------------|-------------------------------------------
-| formatter             | [[Formatter binding|FormatterBinding]]
-| numberFormatter       | [[Number formatter binding| NumberFormatterBinding]]
-| dateFormatter         | [[Date formatter binding| DateFormatterBinding]]
-
-### Replacements
-
-| Attribute             | Description
-|-----------------------|-------------------------------------------
-| textForUndefinedValue | Text used if the source value is **nil**
-| textForNo             | Text used if the source value is a number and that number is 0
-| textForYes            | Text used if the source value is a number different from 0
