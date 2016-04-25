@@ -1,5 +1,7 @@
 Two-way binding connecting the selected segment of the segmented control with the data source.
 
+This binding type is useful if you want to use a segmented control as a single choice control (much like you would use a picker). It might also be interesting to note that the set of choices an dynamically change. The demo application has an example for this setup.
+
 ## Binding Source
 
 Any object. If the source value is not contained in the choices collection (see attributes), it is interpreted as "other value".
