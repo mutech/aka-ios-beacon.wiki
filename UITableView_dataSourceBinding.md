@@ -116,6 +116,24 @@ Both sections use the same cell mapping, which is now specified as `defaultCellM
 [ items ]
 ```
 
+```
+- (UITableViewCell*)                              tableView:(UITableView*)tableView
+                                      cellForRowAtIndexPath:(NSIndexPath*)indexPath
+{
+    UITableViewCell* result = ...;
+    ...
+    return result;
+}
+
+- (void)                                          tableView:(UITableView*)tableView
+                                            willDisplayCell:(UITableViewCell*)cell
+                                          forRowAtIndexPath:(NSIndexPath*)indexPath
+{
+    id data = self.items[indexPath.row]; // Assuming there is one section
+    [cell renderWithData:data]; // Assuming there is some such method 
+}
+```
+
 If you need to bypass the binding's data source implementation of `tableView:cellForRowAtIndexPath`, you can safely do so. 
 
 The binding saves a reference to configured UITableViewDataSource and UITableViewDelegate settings and proxies calls. That also works if you specify a partial cell mapping, such that your data source method would be called for source rows which cannot be mapped to a cell. The demo application contains an example for this case.
