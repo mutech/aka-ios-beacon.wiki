@@ -89,3 +89,10 @@ Both sections use the same cell mapping, which is now specified as `defaultCellM
 
 A table view configured for dynamic prototypes.
 
+## Binding Attributes
+
+| Attribute             | Description
+|-----------------------|--------------------
+| defaultCellMapping    | See above
+| insertRowAnimation    | $enum.None, Automatic, Top, Left, Bottom, Right, Fade, Middle
+| deleteRowAnimation    | $enum.None, Automatic, Top, Left, Bottom, Right, Fade, Middle
