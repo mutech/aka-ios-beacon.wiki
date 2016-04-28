@@ -1,5 +1,7 @@
 Read-only binding that configures a data source for a table view.
 
+Futre versions of the binding might support two-way bindings updating the source data for reordering, insertions or deletions of rows. If you are interested in this feature, let us know.
+
 ## Binding Source
 
 The primary expression for a data source binding is an array of section specifications and attributes optionally providing a default cell mapping and animation settings.
