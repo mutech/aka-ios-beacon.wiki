@@ -4,6 +4,8 @@ Read-only binding that configures a data source for a table view.
 
 The primary expression for a data source binding is an array of section specifications and attributes optionally providing a default cell mapping and animation settings.
 
+The section specification's primary expression is expected to be a key path evaluating to an instance of NSArray or NSFetchedResultsController. The binding will update the table view automatically if the row source changes by installing the binding as delegate for fetched results controllers or by analyzing changes between updated array items.
+
 This is probably the most complex binding type, so we explain it by examples for typical use cases:
 
 ### Example: One Section, One Prototype Cell
