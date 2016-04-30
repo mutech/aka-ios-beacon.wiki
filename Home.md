@@ -140,8 +140,8 @@ Beacon currently supports the following types
  Double       | .0, 1., .3e-5                               | NSNumber (double)    
  String       | "a\nb\tc"                                   | NSString             
  Class        | &lt;NSNumberFormatter&gt;                   | Class
- Enum         | $enum.Value, $enum.Type.Value               | id (any type)
- Options      | $options{Value1,V2,V3} $options.Type{Value} | NSNumber (long long)
+ Enum         | .Value, $Type.Value                         | id (any type)
+ Options      | {.Value1, .Value2} $Type{.Value}            | NSNumber (long long)
  Array        | [ v1{ A1:4 }, v2, $true, "Hey!" ]           | NSArray<AKABindingExpression> 
  CGPoint      | $CGPoint { x:1, y:2 }                       | NSValue (CGPoint)
  CGSize       | $CGSize { w:10, h:20 }, $CGSize{width:1,h2} | NSValue (CGSize)
@@ -149,6 +149,8 @@ Beacon currently supports the following types
  CGColor      | $CGColor { r:255, g:255, b:255, a:255 }     | CGColor
  UIColor      | $UIColor { r:255, g:255, b:255, a:255 }     | UIColor
  UIFont       | $UIFont { name:"Courier new", size:15.0 }   | UIFont
+
+Please note that the old syntax for enumeration (`$enum.Type.Value`) and options (`$options.Type {Value}`) types is still working but will probably be removed in some future version.
 
 ## Binding Contexts, Data Contexts
 
