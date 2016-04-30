@@ -72,7 +72,7 @@ Beacon currently supports the following expression types:
  [String](#string-constants)      | "a\nb\tc"                                   | NSString             
  [Class](#class-constants)        | &lt;NSNumberFormatter&gt;                   | Class
  [Enum](#enumeration-constants)   | .Value, $Type.Value                         | id (any type)
- Options      | {.Value1, .Value2} $Type{.Value}            | NSNumber (long long)
+ [Options](#options-constants)    | {.Value1, .Value2} $Type{.Value}            | NSNumber (long long)
  Array        | [ v1{ A1:4 }, v2, $true, "Hey!" ]           | NSArray<AKABindingExpression> 
  CGPoint      | $CGPoint { x:1, y:2 }                       | NSValue (CGPoint)
  CGSize       | $CGSize { w:10, h:20 }, $CGSize{width:1,h2} | NSValue (CGSize)
@@ -154,3 +154,51 @@ and then use them in binding expressions:
 ```
 
 **Note:** This will currently fail in many bindings (with validation errors) because the generic nature of enumerations is a new feature, but these bindings will soon be updated. Stay tuned if you need this feature or add an issue to priorize this feature.
+
+#### Options Constants
+
+An options constant is semantically a set of flags.
+
+The options type is very similar to the enumeration type, except that:
+
+* Option values are restricted to integer numbers (internally using `long long` storage)
+* Option values are interpreted as bit masks
+* You can specify a union of option values
+
+Please note that every option type also has a corresponding enumeration type with the same name (not vice versa).
+
+If a binding specifies the options type of its primary expression or an attribute, you can specify a value like this:
+
+```
+{ .Bold, .Italic }
+```
+
+In situations where bindings do not specify an options type you have to specify the type explicitly like so:
+
+```
+$UIFontDescriptorSymbolicTraits { .Bold, .Italic }
+```
+
+or even more explicitly:
+
+```
+$options.UIFontDescriptorSymbolicTraits { .Bold, .Italic }
+```
+
+You can also add your own options types like this:
+
+```
+@import AKABeacon;
+...
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        [AKABindingExpressionSpecification registerOptionsType:@"MyOptions"
+                                              withValuesByName:@{ @"Value1": value1, ...}];
+    }
+```
+
+and then use it in expressions:
+
+```
+$MyOptions.Value1
+```
