@@ -1,7 +1,7 @@
 ## Contents
 
 * [[How to enable binding support in your view controllers|BindingBehaviorsAndFormViewControllers]]
-* [Catalog of views with binding support|SupportedBindingsAndBindingTypes]]
+* [[Catalog of views with binding support|SupportedBindingsAndBindingTypes]]
 
 ## Binding expressions explained
 
