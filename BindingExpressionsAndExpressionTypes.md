@@ -200,5 +200,5 @@ You can also add your own options types like this:
 and then use it in expressions:
 
 ```
-$MyOptions.Value1
+$MyOptions { .Value1 }
 ```
