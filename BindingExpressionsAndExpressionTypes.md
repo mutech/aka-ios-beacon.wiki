@@ -53,17 +53,19 @@ For some primary types (structures) the constant values are specified as paramet
 
 ### Primary expression types
 
-There are two categories of primary expressions, constant expressions and key path expressions. Key path expressions need a binding context to provide their value (arrays may be constant or not, depending on their content).
+The primary expression determines the source value of the binding. Beacon supports several different data types to represent constants as well as key paths and literal arrays.
 
-Key path expressions use a slightly extended syntax, you can prefix them with "$data." or "$root.". $data is the current data context, "$root" is the top-level (form-) data context. See the section about "Data contexts". These are called scopes. If no scope is specified, $data is assumed (unless otherwise specified). 
+Key path expressions use key-value-observation, so whenever the source value is modified, the binding will update the target. Two-way bindings will also (attempt to) update the source value whenever the target changes. 
 
-Beacon currently supports the following types:
+Literal arrays itself are constants, but array items are binding expressions and if they in turn use key path expressions, these values might also use KVO and (in case of two-way item bindings) might update the source value. All this depends on the concrete binding type and how it uses array items.
+
+Beacon currently supports the following expression types:
 
 #### Expression Types Overview
 
  Beacon type  | Examples                                    | Objective-C type     
 --------------|---------------------------------------------|----------------------
- KeyPath      | name, model.value, $data.name, $root.top    | id (any type)
+ KeyPath      | name, model.value, $data.name, $root.top    | id (any type, uses KVO)
  Boolean      | $true, $false                               | NSNumber (BOOL)      
  Integer      | 123, -4                                     | NSNumber (long long) 
  Double       | .0, 1., .3e-5                               | NSNumber (double)    
@@ -91,8 +93,43 @@ $data        | `$data` represents the binding expressions context. You need this
 $root        | `$root` represents the top level binding context. This is for example different from `$data`, if the binding is located in a dynamic table view cell, for top level bindings, `$root` is the same as `$data`. 
 $control     | `$control` represents the `AKAControl` instance that is managing the binding. You usually don't need this.
 
-#### Enumeration and Options Expressions
+#### Enumeration Type
 
+Enumerations are sets of values identified by a key (the symbolic value). Beacon has a number of predefined enumeration types corresponding to Cocoa or Foundation enumerations and uses the (shorter) Swift versions as symbolic names.
+
+If a binding specifies the enumeration type of its primary expression or for an attribute, you can use the symbolic name prefixed with a '.' to specify a value like this:
+
+```
+.CurrencyStyle
+```
+
+In situations where bindings do not specify an enumeration type you have to specify the type explicitly like so:
+
+```
+$NSNumberFormatterStyle.CurrencyStyle
+```
+
+or more explicitly:
+
+```
+$enum.NSNumberFormatterStyle.CurrencyStyle
+```
+
+You can also add your own enumeration types like this:
+
+```
+@import AKABeacon;
 ...
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        [AKABindingExpressionSpecification registerEnumerationType:@"MyEnumeration"
+                                                  withValuesByName:@{ @"Value1": value1, ... }];
+    }
+```
 
-Please note that the old syntax for enumeration (`$enum.Type.Value`) and options (`$options.Type {Value}`) types is still working but will probably be removed in some future version.
+and then use it in expressions:
+
+```
+$MyEnumeration.Value1
+```
+
