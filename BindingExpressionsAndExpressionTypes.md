@@ -24,7 +24,7 @@ account.balance { numberFormatter: $root.pathToSharedFormatters.currencyFormatte
 You can also create a custom formatter on the fly by just providing its configuration:
 
 ```
-account.balance { numberFormatter: { numberStyle: $enum.CurrencyStyle } }
+account.balance { numberFormatter: { numberStyle: .CurrencyStyle } }
 ```
 
 ### Formal Documentation
