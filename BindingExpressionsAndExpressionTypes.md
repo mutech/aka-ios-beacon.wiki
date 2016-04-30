@@ -66,12 +66,12 @@ Beacon currently supports the following expression types:
  Beacon type                      | Examples                                    | Objective-C type     
 ----------------------------------|---------------------------------------------|----------------------
  [KeyPath](#key-path-expressions) | name, model.value, $data.name, $root.top    | id (any type, uses KVO)
- [Boolean](#enumeration-type)     | $true, $false                               | NSNumber (BOOL)      
- Integer      | 123, -4                                     | NSNumber (long long) 
- Double       | .0, 1., .3e-5                               | NSNumber (double)    
- String       | "a\nb\tc"                                   | NSString             
- Class        | &lt;NSNumberFormatter&gt;                   | Class
- Enum         | .Value, $Type.Value                         | id (any type)
+ [Boolean](#boolean-constants)    | $true, $false                               | NSNumber (BOOL)      
+ [Integer](#integer-constants)    | 123, -4                                     | NSNumber (long long) 
+ [Double](#double-constants)      | .0, 1., .3e-5                               | NSNumber (double)    
+ [String](#string-constants)      | "a\nb\tc"                                   | NSString             
+ [Class](#class-constants)        | &lt;NSNumberFormatter&gt;                   | Class
+ [Enum](#enumeration-constants)   | .Value, $Type.Value                         | id (any type)
  Options      | {.Value1, .Value2} $Type{.Value}            | NSNumber (long long)
  Array        | [ v1{ A1:4 }, v2, $true, "Hey!" ]           | NSArray<AKABindingExpression> 
  CGPoint      | $CGPoint { x:1, y:2 }                       | NSValue (CGPoint)
@@ -93,7 +93,7 @@ $data        | `$data` represents the binding expressions context. You need this
 $root        | `$root` represents the top level binding context. This is for example different from `$data`, if the binding is located in a dynamic table view cell, for top level bindings, `$root` is the same as `$data`. 
 $control     | `$control` represents the `AKAControl` instance that is managing the binding. You usually don't need this.
 
-#### Enumeration Type
+#### Enumeration Constants
 
 Enumerations are sets of values identified by a key (the symbolic value). Beacon has a number of predefined enumeration types corresponding to Cocoa or Foundation enumerations and uses the (shorter) Swift versions as symbolic names.
 
