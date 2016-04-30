@@ -2,7 +2,7 @@
 
 * Using Beacon
   * [[How to enable binding support in your view controllers|BindingBehaviorsAndFormViewControllers]]
-  * [[Catalog of views with binding support|SupportedBindingsAndBindingTypes]]
+  * [[Supported Bindings and Binding Types|SupportedBindingsAndBindingTypes]]
   * [[Binding expression syntax and expression types|BindingExpressionsAndExpressionTypes]]
   * [[Binding and Data Contexts|BindingAndDataContexts]]
 
