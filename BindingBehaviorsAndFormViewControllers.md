@@ -1,6 +1,6 @@
 # How To Enable Binding Support
 
-Beacon currently offers two way to enable binding support.
+Beacon currently offers two ways to enable binding support.
 
 ## Using Binding Behaviors
 
