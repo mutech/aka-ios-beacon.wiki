@@ -202,3 +202,9 @@ and then use it in expressions:
 ```
 $MyOptions { .Value1 }
 ```
+
+and because options types always have a corresponding enumeration type, you can also use enumeration syntax to specify a single option value:
+
+```
+$MyOptions.Value1
+```
