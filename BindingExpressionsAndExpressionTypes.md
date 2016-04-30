@@ -65,7 +65,7 @@ Beacon currently supports the following expression types:
 
  Beacon type  | Examples                                    | Objective-C type     
 --------------|---------------------------------------------|----------------------
- KeyPath      | name, model.value, $data.name, $root.top    | id (any type, uses KVO)
+ (KeyPath)[Key_Path_Expressions]      | name, model.value, $data.name, $root.top    | id (any type, uses KVO)
  Boolean      | $true, $false                               | NSNumber (BOOL)      
  Integer      | 123, -4                                     | NSNumber (long long) 
  Double       | .0, 1., .3e-5                               | NSNumber (double)    
