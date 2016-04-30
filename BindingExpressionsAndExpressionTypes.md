@@ -133,3 +133,24 @@ and then use it in expressions:
 $MyEnumeration.Value1
 ```
 
+Enumerated values can be of any type (id). You can use custom enumerations to provide you binding expressions with shared objects, for example to create a color scheme or shared formatters:
+
+```
+@import AKABeacon;
+...
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        [AKABindingExpressionSpecification registerEnumerationType:@"AppColors"
+                                                  withValuesByName:@{ @"headerColor": someColor, ... }];
+        [AKABindingExpressionSpecification registerEnumerationType:@"Default"
+                                                  withValuesByName:@{ @"currencyFormatter": someNumberFormatter, ... }];
+    }
+```
+
+and then use them in binding expressions:
+
+```
+... { color: $AppColors.headerColor, numberFormatter: $Default.currencyFormatter, ... }
+```
+
+**Note:** This will currently fail in many bindings (with validation errors) because the generic nature of enumerations is a new feature, but these bindings will soon be updated. Stay tuned if you need this feature or add an issue to priorize this feature.
