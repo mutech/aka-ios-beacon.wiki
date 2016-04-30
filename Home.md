@@ -1,37 +1,6 @@
+## Contents
 
-## How To Enable Binding Support
-
-Beacon currently offers two way to enable binding support.
-
-### Using Binding Behaviors
-
-The default mechanism is to add the Beacon binding behavior to your view controller. You do that in `viewDidLoad`
-
-```
-- (void)viewDidLoad {
-  [super viewDidLoad];
-  [AKABindingBehavior addToViewController:self];
-}
-```
-
-if your view controller also serves as view model (and maybe delegate) or
-
-```
-- (void)viewDidLoad {
-  [super viewDidLoad];
-  [AKABindingBehavior addToViewController:self
-                          withDataContext:self.myViewModel
-                                 delegate:myBindingBehaviorDelegate];
-}
-```
-
-to explicitly specify the view model and binding delegate.
-
-This is all you have to do to enable binding support for your view controller and from then on, you can just assign binding expressions to views from the properties inspector of Xcode's interface builder.
-
-### AKAFormTableViewController for Static Table Views
-
-See [[AKAFormTableViewController]]
+* [[How to enable binding support in your view controllers|BindingBehaviorsAndFormViewControllers]]
 
 ## Supported Bindings and Binding Types
 
@@ -132,6 +101,8 @@ Key path expressions use a slightly extended syntax, you can prefix them with "$
 
 Beacon currently supports the following types
 
+#### Expression Types Overview
+
  Beacon type  | Examples                                    | Objective-C type     
 --------------|---------------------------------------------|----------------------
  KeyPath      | name, model.value, $data.name, $root.top    | id (any type)
@@ -149,6 +120,12 @@ Beacon currently supports the following types
  CGColor      | $CGColor { r:255, g:255, b:255, a:255 }     | CGColor
  UIColor      | $UIColor { r:255, g:255, b:255, a:255 }     | UIColor
  UIFont       | $UIFont { name:"Courier new", size:15.0 }   | UIFont
+
+#### Key Path Expressions
+
+..
+
+#### Enumeration and Options Expressions
 
 Please note that the old syntax for enumeration (`$enum.Type.Value`) and options (`$options.Type {Value}`) types is still working but will probably be removed in some future version.
 
