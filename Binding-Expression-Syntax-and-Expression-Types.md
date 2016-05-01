@@ -33,6 +33,8 @@ Binding expressions consist of a **primary expression** which defines the **bind
 
 Both are optional, if neither is specified (empty binding expression) no binding will be created.
 
+There are a few cases where you want to define a binding expression without attributes and primary expression, you can use `{}` to create such a binding. One such use case is to allow a font binding to automatically update the font size of a dynamic type font.
+
 Here is a grammar fragment:
 
 ```
