@@ -1,5 +1,3 @@
-## Binding Contexts, Data Contexts
-
 Binding contexts are used to evaluate a key path to a concrete binding source value.
 
 ### Specifying the root data context
