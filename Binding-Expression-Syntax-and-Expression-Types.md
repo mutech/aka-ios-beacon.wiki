@@ -66,13 +66,13 @@ Beacon currently supports the following expression types:
  Beacon type                      | Examples                                    | Objective-C type     
 ----------------------------------|---------------------------------------------|----------------------
  [KeyPath](#key-path-expressions) | name, model.value, $data.name, $root.top    | id (any type, uses KVO)
+ [Enum](#enumeration-constants)   | .Value, $Type.Value                         | id (any type)
+ [Options](#options-constants)    | {.Value1, .Value2} $Type{.Value}            | NSNumber (long long)
  [Boolean](#boolean-constants)    | $true, $false                               | NSNumber (BOOL)      
  [Integer](#integer-constants)    | 123, -4                                     | NSNumber (long long) 
  [Double](#double-constants)      | .0, 1., .3e-5                               | NSNumber (double)    
  [String](#string-constants)      | "a\nb\tc"                                   | NSString             
  [Class](#class-constants)        | &lt;NSNumberFormatter&gt;                   | Class
- [Enum](#enumeration-constants)   | .Value, $Type.Value                         | id (any type)
- [Options](#options-constants)    | {.Value1, .Value2} $Type{.Value}            | NSNumber (long long)
  Array        | [ v1{ A1:4 }, v2, $true, "Hey!" ]           | NSArray<AKABindingExpression> 
  CGPoint      | $CGPoint { x:1, y:2 }                       | NSValue (CGPoint)
  CGSize       | $CGSize { w:10, h:20 }, $CGSize{width:1,h2} | NSValue (CGSize)
@@ -217,3 +217,35 @@ and because options types always have a corresponding enumeration type, you can 
 ```
 $MyOptions.Value1
 ```
+
+#### Boolean Constants
+
+Boolean constants can have two possible values: `$true` and `$false`. Boolean values are internally represented as NSNumber instances.
+
+#### Integer Constants
+
+Integer constants can be specified using integer tokens matching `[+-][0-9]+`. Integer values are internally represented as NSNumber instances using `long long` storage.
+
+#### Double Constants
+
+Double constants can be specified using double tokens matching `[+-][0-9]*\.[0-9]*([eE][+-][0-9]+)?`. Double values are internally represented as NSNumber instances using `double` storage.
+
+#### String Constants
+
+String constants can be specified as text enclosed in double quotes.
+
+The following C-escape sequences are supported:
+
+Escape Sequence | Character Code
+----------------|-----------------
+\a              | 0x07
+\b              | 0x08
+\f              | 0x0C
+\n              | 0x0A
+\r              | 0x0D
+\t              | 0x09
+\v              | 0x0B
+\\              | 0x5C
+\'              | 0x27
+\"              | 0x22
+\?              | 0x3F
