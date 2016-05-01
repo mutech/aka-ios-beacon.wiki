@@ -1,5 +1,3 @@
-# Binding Expression Syntax and Expression Types
-
 ## Examples
 
 All bindings use a DSL (domain specific language). This is the most ambivalent feature of Beacon, because it's a rather powerful mechanism but also rather difficult to use, because there is no auto completion in Xcode and binding expressions can become somewhat complex (f.e. the data source binding for table views).
