@@ -220,12 +220,12 @@ $MyOptions.Value1
 
 #### Array Expressions
 
-Array expressions are used to specify tuples of binding expressions, for example the section specification of a table view data source binding.
+Array expressions are used to specify tuples of binding expressions, for example the sections specification or cell mappings of [[table view data source bindings|UITableView_dataSourceBinding]] use such arrays.
 
-Array are specified as comma separated list of binding expressions enclosed in square brackets, for example:
+Arrays are specified as comma separated list of binding expressions enclosed in square brackets, for example:
 
 ```
-[ 1, "two", $true, keyPathWithAttributes { a: "A", b: "B" } ]
+[ 1, "two", $true, keyPathWithAttributes { a: "A", b: "B" }, [ nestedArray ], .Value ]
 ```
 
 Bindings can restrict the set of possible array item types.
