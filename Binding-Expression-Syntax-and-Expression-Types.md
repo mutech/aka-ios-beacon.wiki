@@ -91,7 +91,16 @@ Scope Prefix | Explanation
 -------------|---------------
 $data        | `$data` represents the binding expressions context. You need this prefix if the context itself is the data you want to use for bindings, for example if the context is a string and you want to display it in a label.
 $root        | `$root` represents the top level binding context. This is for example different from `$data`, if the binding is located in a dynamic table view cell, for top level bindings, `$root` is the same as `$data`. 
-$control     | `$control` represents the `AKAControl` instance that is managing the binding. You usually don't need this.
+$control     | Reserved
+$view        | Reserved
+
+**Please note:** You can also use enumeration types as prefix for key paths:
+
+```
+$MyEnumeration.Value.someArrayProperty.@avg
+```
+
+However, this kind of key path expressions will not be tracking changes (intentionally) and the type of such an expression is Enum and not a KeyPath.
 
 #### Enumeration Constants
 
