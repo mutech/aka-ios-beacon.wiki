@@ -1,8 +1,8 @@
 ## Examples
 
-All bindings use a DSL (domain specific language). This is the most ambivalent feature of Beacon, because it's a rather powerful mechanism but also rather difficult to use, because there is no auto completion in Xcode and binding expressions can become somewhat complex (f.e. the data source binding for table views).
+All bindings use a DSL (domain specific language). This is the most ambivalent feature of Beacon, because it's a rather powerful mechanism but also rather difficult to use, because there is no static syntax checking or auto completion in Xcode and binding expressions can become somewhat complex.
 
-Don't be scared however, for most use cases, binding expressions are not too complex. Here three example upfront:
+However, fear them not, for most use cases, binding expressions are relatively intuitive and simple. Here three example upfront:
 
 ### Example: Key Path Binding Expression
 
@@ -18,7 +18,9 @@ In addition to the source data, binding expressions can specify binding attribut
 Labels support formatters, here an example where a label uses a shared formatter that is provided by the view model:
 
 ```
-account.balance { numberFormatter: $root.pathToSharedFormatters.currencyFormatter }
+account.balance {
+  numberFormatter: $root.pathToSharedFormatters.currencyFormatter
+}
 ```
 
 You can also create a custom formatter on the fly by just providing its configuration:
