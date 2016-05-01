@@ -68,12 +68,12 @@ Beacon currently supports the following expression types:
  [KeyPath](#key-path-expressions) | name, model.value, $data.name, $root.top    | id (any type, uses KVO)
  [Enum](#enumeration-constants)   | .Value, $Type.Value                         | id (any type)
  [Options](#options-constants)    | {.Value1, .Value2} $Type{.Value}            | NSNumber (long long)
+ [Array](#array-expressions)      | [ v1{ A1:4 }, v2, $true, "Hey!" ]           | NSArray<AKABindingExpression> 
  [Boolean](#boolean-constants)    | $true, $false                               | NSNumber (BOOL)      
  [Integer](#integer-constants)    | 123, -4                                     | NSNumber (long long) 
  [Double](#double-constants)      | .0, 1., .3e-5                               | NSNumber (double)    
  [String](#string-constants)      | "a\nb\tc"                                   | NSString             
  [Class](#class-constants)        | &lt;NSNumberFormatter&gt;                   | Class
- Array        | [ v1{ A1:4 }, v2, $true, "Hey!" ]           | NSArray<AKABindingExpression> 
  CGPoint      | $CGPoint { x:1, y:2 }                       | NSValue (CGPoint)
  CGSize       | $CGSize { w:10, h:20 }, $CGSize{width:1,h2} | NSValue (CGSize)
  CGRect       | $CGRect { x:1, y:2, w:3, h:4 }              | NSValue (CGRect)
@@ -218,6 +218,20 @@ and because options types always have a corresponding enumeration type, you can 
 $MyOptions.Value1
 ```
 
+#### Array Expressions
+
+Array expressions are used to specify tuples of binding expressions, for example the section specification of a table view data source binding.
+
+Array are specified as comma separated list of binding expressions enclosed in square brackets, for example:
+
+```
+[ 1, "two", $true, keyPathWithAttributes { a: "A", b: "B" } ]
+```
+
+Bindings can restrict the set of possible array item types.
+
+Array items can be complex binding expressions and, depending on how the binding uses an array, might be tracking changes for array items using key paths.
+
 #### Boolean Constants
 
 Boolean constants can have two possible values: `$true` and `$false`. Boolean values are internally represented as NSNumber instances.
@@ -249,3 +263,12 @@ Escape Sequence | Character Code
 \'              | 0x27
 \"              | 0x22
 \?              | 0x3F
+
+#### Class Constants
+
+Class constants represent Objective-C classes and can be expressed using the class name enclosed in angle brackets, for example:
+
+```
+<NSNumberFormatter>
+```
+
