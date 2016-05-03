@@ -18,8 +18,8 @@ A property of type NSDateFormatterBinding
 
 | Attribute             | Description
 |-----------------------|-------------------------------------------
-| dateStyle             | $enum.NoStyle, ShortStyle, MediumStyle, LongStyle, FullStyle
-| timeStyle             | $enum.NoStyle, ShortStyle, MediumStyle, LongStyle, FullStyle
+| dateStyle             | `.NoStyle`, `.ShortStyle`, `.MediumStyle`, `.LongStyle`, `.FullStyle`
+| timeStyle             | `.NoStyle`, `.ShortStyle`, `.MediumStyle`, `.LongStyle`, `.FullStyle`
 | calendar              | Calendar identifier or key path to NSCalendar instance
 | timeZone              | Time zone name or abbreviation or key path to NSTimeZone instance
 | locale                | referenced by its identifier, f.e. "de_DE" or key path to NSLocale instance
