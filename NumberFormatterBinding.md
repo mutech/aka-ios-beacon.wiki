@@ -18,9 +18,9 @@ Property of type NSNumberFormatter.
 
 | Attribute             | Description
 |-----------------------|-------------------------------------------
-| numberStyle           | $enum.Currency, DecimalStyle, PercentStyle or SpellOutStyle
-| roundingMode          | $enum.RoundCeiling, RoundFloor, RoundDown, RoundUp, RoundHalfEven, RoundHalfDown, RoundHalfUp
-| paddingPosition       | $enum.PadBeforePrefix, PadAfterPrefix, PadBeforeSuffix, PadAfterSuffix
+| numberStyle           | `.Currency`, `.DecimalStyle`, `.PercentStyle` or `.SpellOutStyle`
+| roundingMode          | `.RoundCeiling`, `.RoundFloor`, `.RoundDown`, `.RoundUp`, `.RoundHalfEven`, `.RoundHalfDown`, `.RoundHalfUp`
+| paddingPosition       | `.PadBeforePrefix`, `.PadAfterPrefix`, `.PadBeforeSuffix`, `.PadAfterSuffix`
 | locale                | referenced by its identifier, f.e. "de_DE" or key path to NSLocale instance
 
 ### Dynamic Attributes
