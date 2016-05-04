@@ -174,7 +174,7 @@ To do that, just connect your data source and/or delegate to the table view in i
 
 As of version 0.2.1, the data source binding supports a dynamic section specification, so that the number of sections and its contents are data driven.
 
-Given a view model property `sectionSpecs` defined as:
+In this example we use a property `sectionSpecs`. Each element of this array will be represented as a table view section serves as data context for the section info binding. We used a literal array of dictionaries, but you can of course use any kind of structure that provides the necessary information. If you items are mutable, changes will be accounted for and the table view will be updated as needed:
 
 ```
 @property(nonatomic) NSArray* sectionSpecs;
@@ -190,7 +190,7 @@ Given a view model property `sectionSpecs` defined as:
 }
 ```
 
-This binding expression:
+The following binding expression references the `sectionSpecs` property and also specified a binding expression for section items as attribute `dynamic`. 
 
 ```
 sectionSpecs {
@@ -204,6 +204,4 @@ sectionSpecs {
 }
 ```
 
-Instead of defining static number section specifications enclosed in `[` and `]` as before, the binding expression references an array (`sectionSpecs`). Items of this array serve as data context for the binding expression specified for `dynamic`. The only difference between static section binding expressions and the dynamic expression is that the former is evaluated in the data context of the table view whereas the latter is evaluated relative to items.
-
-Changes to `sectionSpecs` will be observed and whenever the property changes, the table view will be updated automatically.
+The format and semantics of the `dynamic` binding expression is the same as the one we used with static section specifications before with the sole difference that the latter use the array item from `sectionSpecs` as data context (while the former use the data context of the table view).
