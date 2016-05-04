@@ -35,3 +35,14 @@ Again, the view model does not (have to) know about the views presenting the dat
 
 As a consequence, the view model does not depend on visual aspects of the presentation, internationalization or localization (Storyboards support localization, so it makes sense that you define locale sensitive customizations there).
 
+## View Models vs. View Controllers
+
+For simple use cases it is often convenient to let the view controller fulfill the role of a view model. This is a good choice if:
+
+* The view controller is basically not doing anything else
+* The view controller does not have presentation specific code (does not implement delegates, does not contain customization code that cannot be expressed in storyboards).
+* It's unlikely that you want to reuse the view model in a different context.
+
+The advantage is to save the extra class to define for the view model.
+
+However, in non-trivial cases it is most often advisable to provide a separate view model for the obvious reasons (most importantly reuse and avoidance of spaghetti code clusters)
