@@ -26,3 +26,7 @@ A view controller now primarily has the obligation to:
   * Control transitions to other view(-controller)s
 
 *TODO: elaborate*
+
+## More Flexibility
+
+See [[About View Models]]
