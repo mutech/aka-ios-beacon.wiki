@@ -10,7 +10,9 @@ It's also not too different from Web-Binding frameworks like Knockout. *TODO: el
 
 ## Code based iOS binding frameworks
 
-There are a couple of binding solutions for iOS which save you from having to implement KVO manually. That's already a huge improvement, but I feel like it falls short of what a binding framework should do: reduce glue code or better eliminate it altogether and maybe even more import, promote a better application architecture. I also think that semantically binding specifications belong to the presentation (views) and not into code, simply because that enables the code to be more agnostic about pure presentation (and thus more flexible and likely to result in reusable code that is easier to understand).
+There are a couple of binding solutions for iOS which save you from having to implement KVO manually.
+
+That's already a huge improvement, but I feel like it **falls short** of what a binding framework should do: **reduce glue code** or better eliminate it altogether and maybe even more import, **promote a better application architecture**. I also think that semantically binding specifications belong to the presentation (views) and not into code, simply because that enables the code to be more agnostic about pure presentation (and thus more flexible and likely to result in reusable code that is easier to understand).
 
 It also feels rather redundant to have code fragments like:
 
