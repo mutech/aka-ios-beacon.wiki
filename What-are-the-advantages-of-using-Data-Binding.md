@@ -19,13 +19,19 @@ With data binding:
 
 A view controller now primarily has the obligation to:
 
-* Configure and initialize the view
-  * Enable binding support (one-liner)
-  * Initialize model data
-* Manage the view life cycle
-  * Control transitions to other view(-controller)s
+* Control the interaction between the presented view and the rest of the application
+  * Manage the view life cycle
+  * *Optional: Manage transitions (f.e. segues) if applicable*
+  * *Optional: Fix iOS glitches and do other stuff that can't be done elsewhere, if it can't be helped*
+* Control the user interaction process implemented by the view/view model
+  * Provide the view model (f.e. acquire model data)
+  * *Optional: Implement actions controlling the user interaction like f.e. commit/cancel changes*
 
-*TODO: elaborate*
+What you save is:
+* No or little glue code to connect data to views
+* No code to start and stop observing change notifications for standard functionality
+* No scrollview massages to respond to keyboards and orientation changes
+* No or little need to define and setup outlets
 
 ## More Flexibility
 
