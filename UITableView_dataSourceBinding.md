@@ -10,12 +10,12 @@ The section specification's primary expression is expected to be a key path eval
 
 This is probably the most complex binding type, please see the examples for typical use cases:
 
-* [[Example: One Section, One Prototype Cell|#example-one-section-one-prototype-cell]]
-* [[Example: One Section, One Custom Cell|#example-one-section-one-custom-cell]]
-* [[Example: One Section, Multiple Prototype Cells|#example-one-section-multiple-prototype-cells]]
-* [[Example: Multiple Sections, Shared Cell Mapping|#example-multiple-sections-shared-cell-mapping]]
-* [[Example: Use your own cell factory|#example-use-your-own-cell-factory]]
-* [[Example: Dynamic Sections, Multiple Prototype Cells|#example-dynamic-sections-multiple-prototype-cells]]
+* [Example: One Section, One Prototype Cell](#example-one-section-one-prototype-cell)
+* [Example: One Section, One Custom Cell](#example-one-section-one-custom-cell)
+* [Example: One Section, Multiple Prototype Cells](#example-one-section-multiple-prototype-cells)
+* [Example: Multiple Sections, Shared Cell Mapping](#example-multiple-sections-shared-cell-mapping)
+* [Example: Use your own cell factory](#example-use-your-own-cell-factory)
+* [Example: Dynamic Sections, Multiple Prototype Cells](#example-dynamic-sections-multiple-prototype-cells)
 
 ## Binding Target
 
