@@ -8,7 +8,29 @@ The primary expression for a data source binding is an array of section specific
 
 The section specification's primary expression is expected to be a key path evaluating to an instance of NSArray or NSFetchedResultsController. The binding will update the table view automatically if the row source changes by installing the binding as delegate for fetched results controllers or by analyzing changes between updated array items.
 
-This is probably the most complex binding type, so we explain it by examples for typical use cases:
+This is probably the most complex binding type, please see the examples for typical use cases:
+
+* [[Example: One Section, One Prototype Cell|#example-one-section-one-prototype-cell]]
+* [[Example: One Section, One Custom Cell|#example-one-section-one-custom-cell]]
+* [[Example: One Section, Multiple Prototype Cells|#example-one-section-multiple-prototype-cells
+* [[Example: Multiple Sections, Shared Cell Mapping|#example-multiple-sections-shared-cell-mapping]]
+* [[Example: Use your own cell factory|#example-use-your-own-cell-factory]]
+* [[Example: Dynamic Sections, Multiple Prototype Cells|#example-dynamic-sections-multiple-prototype-cells]]
+
+## Binding Target
+
+A table view configured for dynamic prototypes.
+
+## Binding Attributes
+
+| Attribute             | Description
+|-----------------------|--------------------
+| defaultCellMapping    | See above
+| insertRowAnimation    | `.None`, `.Automatic`, `.Top`, `.Left`, `.Bottom`, `.Right`, `.Fade`, `.Middle`
+| deleteRowAnimation    | `.None`, `.Automatic`, `.Top`, `.Left`, `.Bottom`, `.Right`, `.Fade`, `.Middle`
+| dynamic               | See [[TableViewSectionDataSourceInfoPropertyBinding]]
+
+## Examples
 
 ### Example: One Section, One Prototype Cell
 
@@ -185,16 +207,3 @@ sectionSpecs {
 Instead of defining static number section specifications enclosed in `[` and `]` as before, the binding expression references an array (`sectionSpecs`). Items of this array serve as data context for the binding expression specified for `dynamic`. The only difference between static section binding expressions and the dynamic expression is that the former is evaluated in the data context of the table view whereas the latter is evaluated relative to items.
 
 Changes to `sectionSpecs` will be observed and whenever the property changes, the table view will be updated automatically.
-
-## Binding Target
-
-A table view configured for dynamic prototypes.
-
-## Binding Attributes
-
-| Attribute             | Description
-|-----------------------|--------------------
-| defaultCellMapping    | See above
-| insertRowAnimation    | `.None`, `.Automatic`, `.Top`, `.Left`, `.Bottom`, `.Right`, `.Fade`, `.Middle`
-| deleteRowAnimation    | `.None`, `.Automatic`, `.Top`, `.Left`, `.Bottom`, `.Right`, `.Fade`, `.Middle`
-| dynamic               | See [[TableViewSectionDataSourceInfoPropertyBinding]]
