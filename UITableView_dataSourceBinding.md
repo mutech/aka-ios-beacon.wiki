@@ -148,6 +148,44 @@ Similarly, you can override delegate methods like `tableView:viewForHeaderInSect
 
 To do that, just connect your data source and/or delegate to the table view in interface builder or code. If you do it in code, just make sure that you do it before bindings are activated (start observing changes), for example in your controllers `viewDidLoad` method.
 
+### Example: Dynamic Sections, Multiple Prototype Cells
+
+As of version 0.2.1, the data source binding supports a dynamic section specification, so that the number of sections and its contents are data driven.
+
+Given a view model property `sectionSpecs` defined as:
+
+```
+@property(nonatomic) NSArray* sectionSpecs;
+```
+
+```
+- (void)viewDidLoad {
+  ...
+  self.sectionSpecs = @[
+    @{ @"title": @"Section One", rows: @[ @1, @2, @3, @"Four" ] },
+    @{ @"title": @"Section Two", rows: @[ @"One", @2 ] }
+  ];
+}
+```
+
+This binding expression:
+
+```
+sectionSpecs {
+  dynamic: rows {
+    headerTitle: title,
+    cellMapping: [
+      @{ predicate: <NSNumber>, cellIdentifier: "NumberCell" },
+      @{ predicate: <NSString>, cellIdentifier: "StringCell" }
+    ]
+  }
+}
+```
+
+Instead of defining static number section specifications enclosed in `[` and `]` as before, the binding expression references an array (`sectionSpecs`). Items of this array serve as data context for the binding expression specified for `dynamic`. The only difference between static section binding expressions and the dynamic expression is that the former is evaluated in the data context of the table view whereas the latter is evaluated relative to items.
+
+Changes to `sectionSpecs` will be observed and whenever the property changes, the table view will be updated automatically.
+
 ## Binding Target
 
 A table view configured for dynamic prototypes.
@@ -157,5 +195,6 @@ A table view configured for dynamic prototypes.
 | Attribute             | Description
 |-----------------------|--------------------
 | defaultCellMapping    | See above
-| insertRowAnimation    | $enum.None, Automatic, Top, Left, Bottom, Right, Fade, Middle
-| deleteRowAnimation    | $enum.None, Automatic, Top, Left, Bottom, Right, Fade, Middle
+| insertRowAnimation    | `.None`, `.Automatic`, `.Top`, `.Left`, `.Bottom`, `.Right`, `.Fade`, `.Middle`
+| deleteRowAnimation    | `.None`, `.Automatic`, `.Top`, `.Left`, `.Bottom`, `.Right`, `.Fade`, `.Middle`
+| dynamic               | See [[TableViewSectionDataSourceInfoPropertyBinding]]
