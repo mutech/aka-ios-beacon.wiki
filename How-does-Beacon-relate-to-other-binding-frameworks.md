@@ -11,3 +11,19 @@ It's also not too different from Web-Binding frameworks like Knockout. *TODO: el
 ## Code based iOS binding frameworks
 
 There are a couple of binding solutions for iOS which save you from having to implement KVO manually. That's already a huge improvement, but I feel like it falls short of what a binding framework should do: reduce glue code or better eliminate it altogether. I also think that semantically binding specifications belong to the presentation (views) and not into code, simply because that enables the code to be more agnostic about pure presentation (and thus more flexible and likely to result in reusable code that is easier to understand).
+
+It also feels rather redundant to have code fragments like:
+
+```
+- (void)setupBindings {
+  x_bind(self.firstName, self.firstNameTextField);
+  x_bind(self.birthDate, self.birthDatePicker);
+  ...
+}
+```
+
+and then you still have to create outlets for all views that you want to connect. That along is a problem because you don't have outlets for dynamic views like table view cell prototypes, so you need even more code.
+
+And of course, the view controller is completely tied to the specific presentation. It knows that is a UIDatePicker and a UITextField and whatever else you have in your view hierarchy and changing anything means that to have to change everything.
+
+The advantage of such an imperative approach to data binding is that the control flow is transparent in code, you see who is doing what, while in beacon stuff just happens. The disadvantage in this advantage is however that you see who is doing stuff you because you have to do it yourself, often, in a noisy way.
