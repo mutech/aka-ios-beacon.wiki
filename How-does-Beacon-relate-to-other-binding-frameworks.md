@@ -22,8 +22,10 @@ It also feels rather redundant to have code fragments like:
 }
 ```
 
-and then you still have to create outlets for all views that you want to connect. That along is a problem because you don't have outlets for dynamic views like table view cell prototypes, so you need even more code.
+and then you still have to create outlets for all views that you want to connect. That is also a problem because you don't have outlets for dynamic views like table view cell prototypes, so you need even more code.
 
 And of course, the view controller is completely tied to the specific presentation. It knows that is a UIDatePicker and a UITextField and whatever else you have in your view hierarchy and changing anything means that to have to change everything.
 
 The advantage of such an imperative approach to data binding is that the control flow is transparent in code, you see who is doing what, while in beacon stuff just happens. The disadvantage in this advantage is however that you see who is doing stuff you because you have to do it yourself, often, in a noisy way.
+
+In Beacon, you have a `textBinding` property on labels and set it to `firstName` and that's about all what you have to do. And it works in any label that is part of the view hierarchy managed by beacon (if your table view uses a dataSourceBinding, then the cells, table view headers, section headers and footers can all use bindings without you having to do anything more than configure the binding expressions in your views. And the view model/view controller does not have to do any more than providing the data and enable binding support (one-liner).
