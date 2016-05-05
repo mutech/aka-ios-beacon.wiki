@@ -144,7 +144,7 @@ and then use it in expressions:
 $MyEnumeration.Value1
 ```
 
-Enumerated values can be of any type (id). You can use custom enumerations to provide you binding expressions with shared objects, for example to create a color scheme or shared formatters:
+Enumerated values can be of any type (id). You can use custom enumerations to provide your binding expressions with shared objects, for example to create a color scheme or shared formatters:
 
 ```
 @import AKABeacon;
@@ -164,7 +164,7 @@ and then use them in binding expressions:
 ... { color: $AppColors.headerColor, numberFormatter: $Default.currencyFormatter, ... }
 ```
 
-**Note:** This will currently fail in many bindings (with validation errors) because the generic nature of enumerations is a new feature, but these bindings will soon be updated. Stay tuned if you need this feature or add an issue to priorize this feature.
+**Note:** You can use enumeration values to replace values of any other (non-array) type. The type validation system for binding expressions has been relaxed to support using custom enumerations to provide a set of globally accessible items such as formatters, fonts, colors. We will probably narrow down the type checking and require custom enumerations to specify which binding expression type their values conform to.
 
 #### Options Constants
 
