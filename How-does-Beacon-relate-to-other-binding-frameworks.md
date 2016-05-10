@@ -1,12 +1,15 @@
 ## XAML
 
-Beacon feels pretty similar to XAML in that you can provide more or less the same functionality in binding expressions.
+Beacon is pretty similar to XAML in that you can provide more or less the same functionality in binding expressions. Both Interface Builder/CocoaTouch and Visual Studio/WPF use XML to specify view hierarchies. XAML has integrated support for data binding. Binding expressions are defined as attributes of UI components. The DSL for binding expression in XAML and Beacon is different but has a similar scope. Beacon is more flexible and extendible, mainly because it has to be. 
 
 One thing that feels a lot better with beacon is that you don't have to implement change events manually in Objective-C or Swift, because KVO does most of the work for you (you still have to publish change events or dependencies in some situations like for example for computed properties)
 
 ## Knockout
 
-It's also not too different from Web-Binding frameworks like Knockout. *TODO: elaborate*
+It's also not too different from Web-Binding frameworks like Knockout.
+
+Knockout binding expressions are defined as data attributes on HTML elements. Knockout uses or integrates JavaScript in binding expressions which is rather powerful compared to both Beacon and WPF.
+Knockout uses observables for change propagation which serve a similar purpose to how AKAProperty instances are used, even though you rarely see them in Beacon.
 
 ## Code based iOS binding frameworks
 
