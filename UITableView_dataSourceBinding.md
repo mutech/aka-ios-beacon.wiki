@@ -39,14 +39,16 @@ We assume that the view model provides a property `items` which is expected to b
 The binding expression used to configure the data source binding for this use case is:
 
 ```
-[
-  items { 
-    cellMapping: [
-      { cellIdentifier: "DemoCell" }
-    ]
-  }
-] 
+[ items {  cellMapping: "DemoCell" } ] 
 ```
+
+or
+
+```
+[ items {  cellMapping: { cellIdentifier: "DemoCell" } } ] 
+```
+
+which is has the same effect (the binding interprets strings as cell identifiers, classes as cell types and enumeration values as cell style).
 
 This is an array of section specifications containing a binding expression for one section.
 
@@ -60,9 +62,7 @@ Instead of using prototype cells with an identifier, you can also reference your
 ```
 [
   items { 
-    cellMapping: [
-      { cellType: <MyTableViewCell>, cellStyle: $enum.Default }
-    ]
+    cellMapping: { cellType: <MyTableViewCell>, cellStyle: $enum.Default }
   }
 ] 
 ```
@@ -84,26 +84,27 @@ To extend the previous example, if you want to use different prototype cells dep
 ```
 [
   items { 
-    cellMapping: [
-      { predicate: <ModelDataTypeOne>, cellIdentifier: "OneCell" },
-      { predicate: <ModelDataTypeTwo>, cellIdentifier: "AnotherCell" },
-      {                                cellIdentifier: "DefaultCell" },
+    cellMapping:
+      $when(<ModelDataTypeOne>) "OneCell"
+      $when(<ModelDataTypeTwo>) "AnotherCell"
+      $else                     "DefaultCell"
     ]
   }
 ] 
 ```
 
-The cell mapping now contains multiple entries. The binding will iterate over all cell mappings and use the first specification that matches. One way to specify a predicate for cell mappings is by class name. So here we use prototype cells with the identifier "OneCell", if the source data item is a kind of class "ModelDataTypeOne", "AnotherCell" if it's a kind of class "ModelDataTypeTwo" and "DefaultCell" in all other cases.
+The cell mapping is now defined as conditional binding expression that will be evaluated based on the cell's data context.
+One way to specify a predicate in conditional expressions by class name. So here we use prototype cells with the identifier "OneCell", if the source data item is a kind of class "ModelDataTypeOne", "AnotherCell" if it's a kind of class "ModelDataTypeTwo" and otherwise "DefaultCell".
 
 Please note that the order of cell mappings is relevant. If for example ModelDataTypeTwo is a sub class of ModelDataTypeOne, then instances of ModelDataTypeTwo will be using "OneCell", because they are also instances of ModelDataTypeOne.
 
-The *predicate* attributes of cell mappings also support NSPredicate features. You can specify a key path to an instance of an NSPredicate (`cellMapping: [ { predicate: myPredicateInstance, ...`) or use predicate formats like:
+The `$when` clause also supports NSPredicate features. You can specify a key path to an instance of an NSPredicate (`cellMapping: $when(myPredicateInstance) ...`) or use predicate formats like:
 
 ```
-predicate: "SELF isKindOfClass:$someType AND SELF.someThing = $someValue" { someType: <MyClass>, someValue: 1.23 }
+$when("SELF isKindOfClass:$someType AND SELF.someThing = $someValue" { someType: <MyClass>, someValue: 1.23 }) ...
 ```
 
-Note that you can reference the attributes in the predicate binding expression from inside of the predicate expression. Please see the documentation of NSPredicate for more details.
+The string is interpreted as predicate format and the attributes (someType and someValue) are used as substitution values when the predicate is evaluated.
 
 Please also note that while this is a very powerful feature, it's generally better not to use too much logic inside binding expressions. It's probably going to save you from some serious headaches to stick to simple mappings using types only.
 
@@ -115,17 +116,20 @@ In this example, we are going to use multiple sections which use a common cell m
 [
   items { 
     headerTitle: "First Section",
-    cellMapping: [ { predicate: <ModelDataTypeOne>, cellIdentifier: "AlternativeOneCell" } ]
+    cellMapping: $when(<ModelDataTypeOne>) "AlternativeOneCell"
   },
   moreItems {
     headerTitle: "Second Section",
     footerTitle": "End of second Section"
   }
 ] {
-    defaultCellMapping: [
-      { predicate: <ModelDataTypeOne>, cellIdentifier: "OneCell" },
-      { predicate: <ModelDataTypeTwo>, cellIdentifier: "AnotherCell" },
-      {                                cellIdentifier: "DefaultCell" },
+    defaultCellMapping:
+      $when(<ModelDataTypeOne>)
+          "OneCell"
+      $when(<ModelDataTypeTwo>)
+          "AnotherCell"
+      $else
+          "DefaultCell"
     ]
 }
 ```
@@ -192,14 +196,11 @@ The following binding expression references the `sectionSpecs` property and also
 
 ```
 sectionSpecs {
-  dynamic: rows {
-    headerTitle: title,
-    cellMapping: [
-      @{ predicate: <NSNumber>, cellIdentifier: "NumberCell" },
-      @{ predicate: <NSString>, cellIdentifier: "StringCell" }
-    ]
-  }
+  dynamic: rows { headerTitle: title },
+  defaultCellMapping: $when(<NSNumber> "NumberCell" $when(<NSString>) "StringCell"
 }
 ```
 
-The format and semantics of the `dynamic` binding expression is the same as the one we used with static section specifications before with the sole difference that the latter use the array item from `sectionSpecs` as data context (while the former use the data context of the table view).
+Note that in this example we did not specify an array constant for sections (`[ ... ]`) but a key path to the sectionSpecs array. The data source binding now expects a `dynamic` attribute which provides the information for the section configuration.
+
+In our case, `rows` is evaluated relative to array items in sectionSpecs and references the section's row source. The headerTitle is found at `title`, also in array items in sectionSpecs and the cell mapping works the same as before, however since all sections use the same cell mapping, it's more consistent to use the top-level defaultCellMapping.
