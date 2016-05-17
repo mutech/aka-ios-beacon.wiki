@@ -29,6 +29,21 @@ You can also create a custom formatter on the fly by just providing its configur
 account.balance { numberFormatter: { numberStyle: .CurrencyStyle } }
 ```
 
+### Example: Conditionals
+
+In most situations you can use conditional binding expressions. For example if you want to set the text color of a label (via it's style binding) depending on whether it's positive or negative, you could do that:
+
+```
+{
+  textColor: $when("$balance < 0" { balance: account.balance }) $MyColors.Red
+             $else                                              $MyColors.Black
+}
+```
+
+The expression inside `when(...)` is a predicate binding (using `[NSPredicate predicateWithFormat...]`) and `$balance` is a substitution value that is bound to `account.balance`.
+
+As a result of such a setting, the text color will adapt to the state of the account's balance.
+
 ## Binding Expression Syntax
 
 Binding expressions consist of a **primary expression** which defines the **binding source** (where the data is coming from) and **attributes** which provide additional information which is either required by the binding or which customizes the behavior of the binding.
