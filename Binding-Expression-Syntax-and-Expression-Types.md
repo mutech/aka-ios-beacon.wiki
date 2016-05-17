@@ -44,6 +44,14 @@ The expression inside `when(...)` is a predicate binding (using `[NSPredicate pr
 
 As a result of such a setting, the text color will adapt to the state of the account's balance.
 
+Please note that this is different from:
+
+```
+{ textColor: $when("account.balance < 0") $MyColor.Red $else $MyColors.Black
+```
+
+which would initially deliver the same result but the conditional expression would not be notified about changes of the `account.balance` key path.
+
 ## Binding Expression Syntax
 
 Binding expressions consist of a **primary expression** which defines the **binding source** (where the data is coming from) and **attributes** which provide additional information which is either required by the binding or which customizes the behavior of the binding.
@@ -288,4 +296,3 @@ Class constants represent Objective-C classes and can be expressed using the cla
 ```
 <NSNumberFormatter>
 ```
-
