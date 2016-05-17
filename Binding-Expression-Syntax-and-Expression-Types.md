@@ -63,7 +63,15 @@ There are a few cases where you want to define a binding expression without attr
 Here is a grammar fragment:
 
 ```
-<bindingExpression> ::= <primaryExpression>? ( '{' <attributeList>? '}' )?
+<bindingExpression> ::= <conditionalExpression> | <simpleBindingExpression>
+
+<simpleBindingExpression> ::= <primaryExpression>? ( '{' <attributeList>? '}' )?
+
+<conditionalExpression> ::= ( <whenClause> )+ ( <elseClause> )?
+
+<whenClause> ::= ( '$when(' | '$whenNot(' ) <simpleBindingExpression> ')' <simpleBindingExpression>
+
+<elseClause> ::= '$else' <simpleBindingExpression>
 
 <attributeList> ::= <attribute> | <attributeList> ',' <attribute>
 
