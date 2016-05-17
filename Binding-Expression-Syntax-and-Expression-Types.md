@@ -84,6 +84,10 @@ As you can see, attribute values are also binding expressions, so they can have 
 
 For some primary types (structures) the constant values are specified as parameters in the attribute part of the expression. For these types, attribute values can be specified in addition to parameters, for example: `$CGPoint { x:0, y:0, someAttribute:"value" }`, where `x` and `y` are parameters for the CGPoint and "someAttribute" is an attribute. 
 
+#### '$' and Key Words
+
+Please note that binding expressions use the '$' character to distinguish scopes, key words, enumeration and option constants and other constructs from key paths. 
+
 ### Primary expression types
 
 The primary expression determines the source value of the binding. Beacon supports several different data types to represent constants as well as key paths and literal arrays.
