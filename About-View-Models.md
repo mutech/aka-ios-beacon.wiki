@@ -1,6 +1,4 @@
-View models are an abstract concept. A view model is just an object that serves as a data context for and view hierarchy to which it is connected by means of data bindings.
-
-The role of a view model is to aggregate, transform or otherwise process model data to provide bound views with bindable data and on the other side to process user interface events and update model data or trigger other activities in response.
+The role of a view model is to aggregate, transform or otherwise process model data to provide bound views with bindable data and on the other side to process user interface events and update model data or trigger other activities in response of such events.
 
 ## View Models support abstract user interactions
 
