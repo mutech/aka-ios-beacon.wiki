@@ -57,4 +57,4 @@ $when("$kp_1 = 1" { kp_1: keyPathToBool }
 $when("keyPathToBool = 1")
 ```
 
-Predicates referencing key paths are rewritten to use substitution values which will be provided by the predicate binding which will observe changes and re-evaluate the predicate if necessary.
+Predicates referencing key paths are rewritten to use substitution values provided by the predicate binding which will observe changes and re-evaluate the predicate if necessary. This even works if the predicate changes (f.e. if the predicate was referenced by key path).
