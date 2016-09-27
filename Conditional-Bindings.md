@@ -45,7 +45,7 @@ self.myPredicate = [NSPredicate predicateWithFormat:@"$currentStatus = %@", Runn
 $when(myPredicate { currentStatus: currentJob.status }) "Running" $else "Idle"
 ```
 
-The predicate uses a substitution variable `$currentStatus` which is provided by the predicate binding's attribute of the same name and references the key path `currentJob.status`.
+This predicate uses a substitution variable `$currentStatus` which is provided by the predicate binding's attribute of the same name and references the key path `currentJob.status`. 
 
 Please note that the following expressions are semantically equivalent:
 
