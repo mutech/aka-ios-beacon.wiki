@@ -47,7 +47,7 @@ $when(myPredicate { currentStatus: currentJob.status }) "Running" $else "Idle"
 
 The predicate uses a substitution variable `$currentStatus` which is provided by the predicate binding's attribute of the same name and references the key path `currentJob.status`.
 
-Please note that the following expressions are semantically equivalent (as long as keyPathToBool evaluates to a boolean value):
+Please note that the following expressions are semantically equivalent:
 
 ```
 $when("$kp_1 = 1" { kp_1: keyPathToBool }
